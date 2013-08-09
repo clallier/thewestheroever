@@ -1,8 +1,10 @@
 package src;
 
 import com.haxepunk.Entity;
-import com.haxepunk.HXP;
 import com.haxepunk.graphics.Image;
+import com.haxepunk.HXP;
+import Enemy;
+
 /**
  * ...
  * @author Godjam - QilinEggs
@@ -11,24 +13,30 @@ class Laser extends Entity
 {
 
 	// Time to live (in s) 
-	private var ttl:Float = 0.1;
+	private var ttl:Float = 1;
 	
 	public function new(x:Float, y:Float) 
 	{
 		super(x, y);
-		var i:Image = Image.createRect(200, 4);
+		var i:Image = Image.createRect(64, 4);
 		//i.angle = -10;
 		graphic = i;
 		
-		setHitbox(200, 4);
+		setHitbox(64, 4);
 		type = "laser";
 	}
 	
 	public override function moveCollideX(e:Entity)
     {
-        scene.remove(e);
+		// remove itself
         scene.remove(this);
-        return true;
+        
+		// if e is an enemy, hurt it
+		if (Std.is(e, Enemy)) {
+			Reflect.callMethod(e, Reflect.field(e,"hit"), []);
+		}
+		
+		return true;
     }
 	
 	public function updateTimeToLive() : Void
@@ -42,7 +50,7 @@ class Laser extends Entity
     public override function update()
     {
 		updateTimeToLive();
-		moveBy(0, 0, "enemy");
+		moveBy(10, 0, "enemy");
         super.update();
     }
 	

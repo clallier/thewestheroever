@@ -17,7 +17,7 @@ class Player extends Entity
 	{
 		super(x, y);
 		
-		// create a new spritemap (image, frameWidth, frameHeight)
+		// create the hero spritemap
         sprite = new Spritemap("gfx/WestHero.png", 14, 32);
 		setHitbox(12, 32);
         // define animations by passing frames in an array
@@ -62,25 +62,14 @@ class Player extends Entity
 	
 	private function setAnimations()
     {
-        if (velocity == 0)
-        {
-            // we are stopped, set animation to idle
+		// stopped, set animation to idle
+        if (velocity == 0) {
             sprite.play("idle");
         }
-        else
-        {
-            // we are moving, set animation to walk
+		
+		// moving, set animation to walk
+        else {
             sprite.play("walk");
- 
-            // this will flip our sprite based on direction
-            if (velocity < 0) // left
-            {
-                sprite.flipped = true;
-            }
-            else // right
-            {
-                sprite.flipped = false;
-            }
         }
     }
  
