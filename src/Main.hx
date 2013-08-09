@@ -7,18 +7,16 @@ import com.haxepunk.HXP;
  * ...
  * @author Godjam - QilinEggs
  */
-
 class Main extends Engine
 {
 	
 	override public function init() {
-#if debug
-	HXP.console.enable();
-#end
-		
 		HXP.scene = new GameScene();
 		HXP.screen.scale = 4;
 		//HXP.screen.angle = 30;
+
+		super.init();
+		//HXP.console.enable();
 	}
 	
 	public static function main() {

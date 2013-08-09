@@ -36,6 +36,7 @@ class Player extends Entity
         Input.define("down", 	[Key.DOWN, 	Key.S]);
 		Input.define("shoot", 	[Key.SPACE, Key.E]);
 		velocity = 0;
+		type = "hero";
 	}
 	
 	// sets velocity based on keyboard input
@@ -55,7 +56,7 @@ class Player extends Entity
 		
 		if (Input.pressed("shoot"))
 		{
-			scene.add(new Laser(x + width, y + height / 4));
+			scene.add(new Laser(x + width, y + height / 8));
 		}
     }
 	

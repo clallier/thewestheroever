@@ -1,0 +1,22 @@
+package src;
+
+import com.haxepunk.Entity;
+import com.haxepunk.graphics.Tilemap;
+/**
+ * ...
+ * @author Godjam - QilinEggs
+ */
+class Ground extends Entity
+{
+	private var tiles:Tilemap;
+	
+	public function new(x:Float, y:Float) 
+	{
+		super(x, y);
+		tiles = new Tilemap("gfx/GroundTiles.png", 800, 480, 16, 16);
+		tiles.setRect(0, 4, 100, 3, 2);
+		graphic = tiles;
+		//layer = 0;
+	}
+	
+}
