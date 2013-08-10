@@ -1,10 +1,11 @@
-package src;
+package src.units;
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.math.Vector;
 import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
 import com.haxepunk.HXP;
+import defines.Vars;
 
 /**
  * ...
@@ -31,6 +32,7 @@ class Player extends Entity
         sprite.play("idle");
 		
 		graphic = sprite;
+		layer = Vars.layerPlayer;
  
 		// setup initial velocity
 		velocity = new Vector();

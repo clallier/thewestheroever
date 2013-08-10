@@ -1,12 +1,11 @@
 package ;
 
 import com.haxepunk.HXP;
-import com.haxepunk.graphics.Image;
 import com.haxepunk.Scene;
-import com.haxepunk.Entity;
 import src.FollowCam;
-import src.Player;
 import src.Ground;
+import src.units.Player;
+import src.units.GroundMonkey;
 
 /**
  * ...
@@ -18,6 +17,9 @@ class GameScene extends Scene
 	private var player:Player;
 	private var followCam:FollowCam;
 	private var spawnTimer:Float;
+	
+	// static explosions generator
+	public static var explosion:Explosion =	new Explosion();
 	
 	override public function begin() 
 	{
@@ -35,6 +37,9 @@ class GameScene extends Scene
 		
 		// 10 sec before the begin of spawning enemies
 		spawnTimer = 0;
+		
+		// add explosion emitter
+		add(explosion);
 		
 		super.begin();
 	}

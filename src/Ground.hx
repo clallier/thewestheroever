@@ -2,6 +2,7 @@ package src;
 
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Tilemap;
+import defines.Vars;
 /**
  * ...
  * @author Godjam - QilinEggs
@@ -18,7 +19,7 @@ class Ground extends Entity
 		tiles.setRect(0, 3, 100, 1, 1);
 		tiles.setRect(0, 2, 100, 1, 0);
 		graphic = tiles;
-		//layer = 0;
+		layer = Vars.layerBackground;
 	}
 	
 }

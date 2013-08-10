@@ -3,7 +3,7 @@ package src;
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Image;
 import com.haxepunk.HXP;
-import Enemy;
+import src.units.Enemy;
 
 /**
  * ...
@@ -29,7 +29,7 @@ class Laser extends Entity
 	public override function moveCollideX(e:Entity)
     {
 		// remove itself
-        scene.remove(this);
+        // scene.remove(this); //KILL THEM ALL! 
         
 		// if e is an enemy, hurt it
 		if (Std.is(e, Enemy)) {

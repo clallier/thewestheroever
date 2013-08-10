@@ -1,4 +1,5 @@
-package ;
+package src.units;
+
 
 import com.haxepunk.graphics.Spritemap;
 

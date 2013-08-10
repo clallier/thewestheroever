@@ -1,8 +1,10 @@
-package ;
+package src.units;
 
 import com.haxepunk.Entity;
 import com.haxepunk.HXP;
 import com.haxepunk.graphics.Spritemap;
+import defines.Vars;
+import GameScene;
 
 /**
  * ...
@@ -24,6 +26,8 @@ class Enemy extends Entity
 		type = "enemy"; // TODO 
 		// init time lived
 		timeLived = 0;
+		
+		layer = Vars.layerEnemy;
 	}
 	
 	// each enemy type should define this 
@@ -56,6 +60,9 @@ class Enemy extends Entity
 	{
 		if (hp <= 0) {
 			scene.remove(this);
+			
+			// emit particles
+			GameScene.explosion.explode(centerX, centerY);
 			return true;
 		}
 		
