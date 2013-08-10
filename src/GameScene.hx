@@ -52,7 +52,7 @@ class GameScene extends Scene
     {
         var x:Float = player.x + HXP.width;
 		var y:Float = Math.random() * 3 + 50; 
-        add(new GroundMonkey(x, y)); //TODO
-        spawnTimer = 1;
+		add(new GroundMonkey(x, y)); //TODO
+		spawnTimer = 1;
     }
 }

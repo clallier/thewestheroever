@@ -5,7 +5,7 @@ import com.haxepunk.graphics.Text;
 import com.haxepunk.HXP;
 import com.haxepunk.math.Vector;
 import flash.geom.Point;
-
+import defines.Vars;
 
 /**
  * ...
@@ -17,26 +17,82 @@ class FollowCam extends Entity
 	private var followTarget:Entity = null;
 	
 	// permit to choose the scroll axis
-	private var isStickedOnY:Bool = false; //TODO accessors
+	private var isStickedOnY:Bool;
+	private var isIncreasing:Bool;
 	
 	override public function new(followTarget:Entity) 
 	{
 		this.followTarget = followTarget;
 		super(followTarget.x, followTarget.y);
+		setScrolling(false, true);
+	}
+	
+	/**
+	 * Permit to configure camera scrolling
+	 * @param	stickedOnY : follow the Y axis or the X one ?
+	 * @param	increasing : or decreasing ?
+	 */
+	public function setScrolling(stickedOnY:Bool, increasing:Bool) {
+		isStickedOnY = stickedOnY;
+		isIncreasing = increasing;
 	}
 	
 	public override function update()
 	{	
 		if (followTarget != null) {
 			// if camera should stick target on Y 
-			if(isStickedOnY == true)
-				HXP.camera.y = followTarget.y;
+			if(isStickedOnY == true )
+				followOnY();
 			
 			// else if camera should stick on X
 			else
-				HXP.camera.x = followTarget.x;
+				followOnX();
 		}
 		super.update();
 	}
 	
+	// Check horizontal axis
+	private function followOnX() 
+	{	
+		var mapWidth:Float 	= 800;
+		var mapHeight:Float = 480;
+		var offSetMax:Float = HXP.width * (1-Vars.camOffset);
+		var offSetMin:Float = HXP.width * Vars.camOffset;
+		var offSet:Float;
+		
+		if (isIncreasing)
+			offSet = offSetMin;
+		else
+			offSet = offSetMax - followTarget.width;
+		
+		// move left
+		if (followTarget.x - HXP.camera.x < offSet && HXP.camera.x > 0) {
+			HXP.camera.x -= Vars.camSpeed;
+		}
+		
+		//move right
+		else if (followTarget.x - HXP.camera.x >  offSet && 
+		HXP.camera.x + HXP.width < mapWidth) 
+		{
+			HXP.camera.x += Vars.camSpeed;
+		}
+	}
+	
+	private function followOnY() 
+	{
+		var mapWidth:Float = 800;
+		var mapHeight:Float = 480;
+		
+		// move down 
+		if (followTarget.y - HXP.camera.y < Vars.camOffset && HXP.camera.y > 0) {
+			HXP.camera.y -= Vars.camSpeed;
+		}
+		
+		//move up
+		else if ((HXP.camera.y + HXP.height) - (followTarget.y + followTarget.height) < Vars.camOffset && 
+		HXP.camera.y + HXP.height < mapHeight) 
+		{
+			HXP.camera.y += Vars.camSpeed;
+		}
+	}
 }

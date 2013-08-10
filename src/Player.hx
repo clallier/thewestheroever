@@ -1,8 +1,10 @@
 package src;
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Spritemap;
+import com.haxepunk.math.Vector;
 import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
+import com.haxepunk.HXP;
 
 /**
  * ...
@@ -11,7 +13,8 @@ import com.haxepunk.utils.Key;
 class Player extends Entity
 {
 	private var sprite:Spritemap;
-	private var velocity:Float;
+	private var velocity:Vector;
+	private var coolDown:Float;
 	
 	public function new(x:Float, y:Float) 
 	{
@@ -29,41 +32,60 @@ class Player extends Entity
 		
 		graphic = sprite;
  
+		// setup initial velocity
+		velocity = new Vector();
+		
+		// init cooldown
+		coolDown = 0;
+		
         // defines left and right as arrow keys and ZQSD controls
         Input.define("left", 	[Key.LEFT, 	Key.Q]);
         Input.define("right", 	[Key.RIGHT, Key.D]);
 		Input.define("up", 		[Key.UP, 	Key.Z]);
         Input.define("down", 	[Key.DOWN, 	Key.S]);
 		Input.define("shoot", 	[Key.SPACE, Key.E]);
-		velocity = 0;
+		
+		// collision type
 		type = "hero";
 	}
 	
-	// sets velocity based on keyboard input
+	// keyboard input : velocity and shooting
     private function handleInput()
     {
-        velocity = 0;
+        velocity.x = 0;
+		velocity.y = 0;
+		coolDown -= HXP.elapsed;
  
         if (Input.check("left"))
         {
-            velocity = -2;
+            velocity.x = -2;
         }
  
         if (Input.check("right"))
         {
-            velocity = 2;
+            velocity.x = 2;
         }
 		
-		if (Input.pressed("shoot"))
+        if (Input.check("up"))
+        {
+            velocity.y = -2;
+        }
+		
+        if (Input.check("down"))
+        {
+            velocity.y = 2;
+        }
+		
+		if (Input.pressed("shoot") && coolDown < 0)
 		{
-			scene.add(new Laser(x + width, y + height / 8));
+			shoot();
 		}
     }
 	
 	private function setAnimations()
     {
 		// stopped, set animation to idle
-        if (velocity == 0) {
+        if (velocity.length == 0) {
             sprite.play("idle");
         }
 		
@@ -72,12 +94,17 @@ class Player extends Entity
             sprite.play("walk");
         }
     }
+	
+	private function shoot() {
+		scene.add(new Laser(x + width, y + height / 8));
+		coolDown = 1; //TODO
+	}
  
     public override function update()
     {
         handleInput();
 		
-        moveBy(velocity, 0);
+        moveBy(velocity.x, velocity.y);
  
         setAnimations();
  

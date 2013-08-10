@@ -14,7 +14,7 @@ class Enemy extends Entity
 	private var timeLived:Float;
 	private var sprite:Spritemap;
 	
-	override public function new(x:Float, y:Float) 
+	private function new(x:Float, y:Float) 
 	{
 		super(x, y);
 		
