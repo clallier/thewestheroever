@@ -6,6 +6,8 @@ import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
 import com.haxepunk.HXP;
 import defines.Vars;
+import flash.geom.Point;
+import GameScene;
 
 /**
  * ...
@@ -14,10 +16,14 @@ import defines.Vars;
 class Player extends Entity
 {
 	private var sprite:Spritemap;
-	private var velocity:Vector;
+	private var velocity:Point;
 	private var coolDown:Float;
+	private var limitsMin:Point;
+	private var limitsMax:Point;
+	private var velocityStep:Point; // velocity increment
+	private var velocityBase:Point; // base velocity
 	
-	public function new(x:Float, y:Float) 
+	public function new(x:Float, y:Float, xMin:Float, yMin:Float, xMax:Float, yMax:Float) 
 	{
 		super(x, y);
 		
@@ -35,7 +41,7 @@ class Player extends Entity
 		layer = Vars.layerPlayer;
  
 		// setup initial velocity
-		velocity = new Vector();
+		velocity = new Point();
 		
 		// init cooldown
 		coolDown = 0;
@@ -49,36 +55,52 @@ class Player extends Entity
 		
 		// collision type
 		type = "hero";
+		
+		//limits
+		limitsMin = new Point(xMin, yMin);
+		limitsMax = new Point(xMax, yMax);
+		velocityStep = new Point(2, 2);
+		velocityBase = new Point(0, 0);
+	}
+	
+	public function setVelocityStep(xStep:Float, yStep:Float) 
+	{
+		velocityStep = new Point(xStep, yStep);
+	}
+	
+	public function setVelocityBase(xBase:Float, yBase:Float) 
+	{
+		velocityBase = new Point(xBase, yBase);
 	}
 	
 	// keyboard input : velocity and shooting
     private function handleInput()
     {
-        velocity.x = 0;
-		velocity.y = 0;
-		coolDown -= HXP.elapsed;
+        velocity.x = velocityBase.x;
+		velocity.y = velocityBase.y;
  
-        if (Input.check("left"))
+		// check for continuous watching
+        if (Input.check("left")) 
         {
-            velocity.x = -2;
+            velocity.x -= velocityStep.x;
         }
  
         if (Input.check("right"))
         {
-            velocity.x = 2;
+            velocity.x += velocityStep.x;
         }
 		
-        if (Input.check("up"))
+        if (Input.pressed("up"))
         {
-            velocity.y = -2;
+            velocity.y -= velocityStep.y;
         }
 		
-        if (Input.check("down"))
+        if (Input.pressed("down"))
         {
-            velocity.y = 2;
+            velocity.y += velocityStep.y;
         }
 		
-		if (Input.pressed("shoot") && coolDown < 0)
+		if (Input.check("shoot"))
 		{
 			shoot();
 		}
@@ -98,19 +120,34 @@ class Player extends Entity
     }
 	
 	private function shoot() {
-		scene.add(new Laser(x + width, y + height / 8));
-		coolDown = 1; //TODO
+		if(coolDown <= 0) {
+			scene.add(new Laser(x + width, y + height / 8));
+			coolDown = 0.1; //TODO
+			GameScene.camVibrator.vibrate(0.4);
+		}
+		else 
+			coolDown -= HXP.elapsed;
+	}
+	
+	private function move()
+	{
+		if (x + velocity.x < limitsMin.x || x+velocity.x+width > limitsMax.x)
+			velocity.x = 0;
+			
+		if (y + velocity.y < limitsMin.y || y+velocity.y+height > limitsMax.y)
+			velocity.y = 0;
+			
+		moveBy(velocity.x, velocity.y);
+	
 	}
  
     public override function update()
     {
         handleInput();
 		
-        moveBy(velocity.x, velocity.y);
- 
+		move();
         setAnimations();
- 
-        super.update();
+	    super.update();
     }
 	
 }

@@ -2,6 +2,7 @@ package ;
 
 import com.haxepunk.Engine;
 import com.haxepunk.HXP;
+import levels.Level1;
 
 /**
  * ...
@@ -11,10 +12,8 @@ class Main extends Engine
 {
 	
 	override public function init() {
-		HXP.scene = new GameScene();
-		HXP.screen.scale = 4;
-		//HXP.screen.angle = 30;
-
+		HXP.scene = new Level1();
+		
 		super.init();
 		//HXP.console.enable();
 	}

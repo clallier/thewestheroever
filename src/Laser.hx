@@ -4,6 +4,7 @@ import com.haxepunk.Entity;
 import com.haxepunk.graphics.Image;
 import com.haxepunk.HXP;
 import src.units.Enemy;
+import defines.Vars;
 
 /**
  * ...
@@ -18,9 +19,10 @@ class Laser extends Entity
 	public function new(x:Float, y:Float) 
 	{
 		super(x, y);
-		var i:Image = Image.createRect(64, 4);
+		var i:Image = Image.createRect(64, 4, 0xFF0000, 0.6);
 		//i.angle = -10;
 		graphic = i;
+		layer = Vars.layerBullets;
 		
 		setHitbox(64, 4);
 		type = "laser";

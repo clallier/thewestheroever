@@ -19,12 +19,15 @@ class FollowCam extends Entity
 	// permit to choose the scroll axis
 	private var isStickedOnY:Bool;
 	private var isIncreasing:Bool;
-	
-	override public function new(followTarget:Entity) 
+	private	var mapWidth:Float;
+	private	var mapHeight:Float;
+	override public function new(followTarget:Entity, xMax:Float, yMax:Float) 
 	{
 		this.followTarget = followTarget;
 		super(followTarget.x, followTarget.y);
 		setScrolling(false, true);
+		mapWidth = xMax;
+		mapHeight = yMax;
 	}
 	
 	/**
@@ -53,9 +56,7 @@ class FollowCam extends Entity
 	
 	// Check horizontal axis
 	private function followOnX() 
-	{	
-		var mapWidth:Float 	= 800;
-		var mapHeight:Float = 480;
+	{
 		var offSetMax:Float = HXP.width * (1-Vars.camOffset);
 		var offSetMin:Float = HXP.width * Vars.camOffset;
 		var offSet:Float;
@@ -79,10 +80,7 @@ class FollowCam extends Entity
 	}
 	
 	private function followOnY() 
-	{
-		var mapWidth:Float = 800;
-		var mapHeight:Float = 480;
-		
+	{	
 		// move down 
 		if (followTarget.y - HXP.camera.y < Vars.camOffset && HXP.camera.y > 0) {
 			HXP.camera.y -= Vars.camSpeed;

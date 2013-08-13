@@ -34,7 +34,7 @@ class Explosion extends Entity
 		//emitter.setColor //TODO!
 		emitter.setAlpha("explosion", 1, 0.1);
 		graphic = emitter;
-		layer = Vars.layerParticles;
+		layer = Vars.layerBullets;
 	}
 	
 	public function explode(x:Float, y:Float, particles:UInt = 20 )

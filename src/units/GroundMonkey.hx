@@ -22,6 +22,6 @@ class GroundMonkey extends Enemy
 	
 	override private function move() 
 	{
-		moveBy(-2, 0);
+		moveBy(-1, 0);
 	}
 }
