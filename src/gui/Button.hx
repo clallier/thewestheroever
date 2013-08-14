@@ -29,7 +29,7 @@ class Button extends Entity
 		this.w = w;
 		this.h = h;
 		this.txt = txt;
-		normal = drawButtonStamp(0xdcd3d3, 0xb3b2b2, 0xffffff);
+		normal = drawButtonStamp(0xdcd3d3, 0x16e032, 0xffffff);
 		normal.scrollX = normal.scrollY = 0;
 		hover = drawButtonStamp(0xdcd3d3, 0xff9c00, 0xffffff);
 		hover.scrollX = hover.scrollY = 0;
@@ -50,7 +50,7 @@ class Button extends Entity
 		Draw.setTarget(picture);
 		
 		// shadow rect
-		Draw.rect(0, 1, w, h, shadowColor, 1);
+		Draw.rect(0, 0, w, h, shadowColor, 1);
 		// outline rect
 		Draw.rect(0, 0, w, h, outlineColor, 1);
 		// bg rect
@@ -64,17 +64,17 @@ class Button extends Entity
 	
 	override public function update() 
 	{
-		HXP.log(this.x +" "+ this.y + " vs " +Std.int(HXP.screen.mouseX) + " " + Std.int(HXP.screen.mouseY));
+		//HXP.log(this.x +" "+ this.y + " vs " +Std.int(HXP.screen.mouseX) + " " + Std.int(HXP.screen.mouseY));
 		// on mouse hover
 		if(collidePoint(x, y, Std.int(Input.mouseX), Std.int(Input.mouseY))) {
 				
 			graphic = hover;
-			HXP.log("hover!");
+			//HXP.log("hover!");
 			
 			if(Input.mouseReleased)
 			{
 				//trigger the action
-				HXP.log("trigged!");
+				//HXP.log("trigged!");
 				if (func != null && params!= null)
 					func(params);
 				else if (func != null)

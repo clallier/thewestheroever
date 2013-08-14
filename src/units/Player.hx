@@ -1,13 +1,15 @@
 package src.units;
+
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Spritemap;
-import com.haxepunk.math.Vector;
+import com.haxepunk.HXP;
 import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
-import com.haxepunk.HXP;
 import defines.Vars;
 import flash.geom.Point;
 import GameScene;
+import gui.LifeBar;
+import utils.Color;
 
 /**
  * ...
@@ -22,6 +24,8 @@ class Player extends Entity
 	private var limitsMax:Point;
 	private var velocityStep:Point; // velocity increment
 	private var velocityBase:Point; // base velocity
+	private var lifeBar:LifeBar;
+	private var hp:Int;
 	
 	public function new(x:Float, y:Float, xMin:Float, yMin:Float, xMax:Float, yMax:Float) 
 	{
@@ -61,6 +65,15 @@ class Player extends Entity
 		limitsMax = new Point(xMax, yMax);
 		velocityStep = new Point(2, 2);
 		velocityBase = new Point(0, 0);
+		
+		// hp
+		hp = 10;
+	}
+	
+	public function setLifeBar(lifeBar:LifeBar) 
+	{
+		this.lifeBar = lifeBar;
+		lifeBar.setHpMax(hp);
 	}
 	
 	public function setVelocityStep(xStep:Float, yStep:Float) 
@@ -122,8 +135,12 @@ class Player extends Entity
 	private function shoot() {
 		if(coolDown <= 0) {
 			scene.add(new Laser(x + width, y + height / 8));
-			coolDown = 0.1; //TODO
+			coolDown = 1; //TODO
 			GameScene.camVibrator.vibrate(0.4);
+			changeSkyColor();
+			--hp;
+			lifeBar.updateLifeBar(hp);
+			HXP.log(hp);
 		}
 		else 
 			coolDown -= HXP.elapsed;
@@ -149,5 +166,13 @@ class Player extends Entity
         setAnimations();
 	    super.update();
     }
+	
+	private function changeSkyColor() 
+	{
+		var h:Int;
+		h = Std.int( Math.random() * 360 + 1);
+		var color = Color.hsv2Hex(h,255,110);
+		HXP.screen.color = color; // sky color
+	}
 	
 }

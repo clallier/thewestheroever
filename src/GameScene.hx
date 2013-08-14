@@ -2,12 +2,7 @@ package ;
 
 import com.haxepunk.HXP;
 import com.haxepunk.Scene;
-import flash.geom.Point;
-import gui.CameraVibrator;
-import src.FollowCam;
-import src.Ground;
-import src.units.Player;
-import src.units.GroundMonkey;
+import utils.CameraVibrator;
 
 /**
  * ...

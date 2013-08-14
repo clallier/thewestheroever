@@ -1,4 +1,4 @@
-package gui;
+package utils;
 import com.haxepunk.Entity;
 import com.haxepunk.HXP;
 
