@@ -1,11 +1,13 @@
 package levels;
 import flash.geom.Point;
+import gui.Button;
 import haxe.ds.Vector.Vector;
 import src.FollowCam;
 import src.Ground;
 import com.haxepunk.HXP;
 import src.units.GroundMonkey;
 import src.units.Player;
+import utils.Color;
 
 /**
  * ...
@@ -49,6 +51,9 @@ class Level1 extends GameScene
 		// magic offset // TODO ! 
 		HXP.camera.y -= 8;
 		HXP.screen.color = 0x38e1e9; // sky color
+		
+		var btn:Button = new Button( "Start", 10, 10, 30, 10, changeSkyColor);
+		add(btn);
 	}
 	
 	override public function update() 
@@ -58,6 +63,7 @@ class Level1 extends GameScene
             spawn();
 			
         super.update();
+		//HXP.log(HXP.camera);
     }
 	
 	private function spawn()
@@ -68,4 +74,12 @@ class Level1 extends GameScene
 		add(new GroundMonkey(x, y)); //TODO
 		spawnTimer = 0.1;
     }
+	
+	private function changeSkyColor() 
+	{
+		var h:Int;
+		h = Std.int( Math.random() * 360 + 1);
+		var color = Color.hsv2Hex(h,255,110);
+		HXP.screen.color = color; // sky color
+	}
 }

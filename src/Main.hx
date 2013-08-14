@@ -15,7 +15,10 @@ class Main extends Engine
 		HXP.scene = new Level1();
 		
 		super.init();
-		//HXP.console.enable();
+		
+#if debug
+		HXP.console.enable();
+#end
 	}
 	
 	public static function main() {

@@ -141,7 +141,7 @@ class Player extends Entity
 	
 	}
  
-    public override function update()
+    override public function update()
     {
         handleInput();
 		

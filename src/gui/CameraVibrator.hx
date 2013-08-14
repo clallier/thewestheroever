@@ -10,6 +10,12 @@ class CameraVibrator extends Entity
 {
 	private var time:Float = 0;
 	private var yCam:Float;
+	
+	public function setY(yCam:Float) 
+	{
+		this.yCam = yCam;
+	}
+	
 	/**
 	 * 
 	 * @param	time : time to vibrate in s
@@ -17,7 +23,6 @@ class CameraVibrator extends Entity
 	public function vibrate (time:Float) 
 	{
 		this.time = time;
-		yCam = HXP.camera.y;
 	}
 	
 	override public function update() {

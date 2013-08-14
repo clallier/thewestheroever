@@ -29,6 +29,7 @@ class GameScene extends Scene
 		add(explosion);
 		
 		// add cam vibrator
+		camVibrator.setY( -8);
 		add(camVibrator);
 		
 		//camera config 
