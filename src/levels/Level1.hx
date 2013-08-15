@@ -2,7 +2,6 @@ package levels;
 import com.haxepunk.HXP;
 import flash.geom.Point;
 import gui.Button;
-import gui.LifeBar;
 import src.FollowCam;
 import src.Ground;
 import src.units.GroundMonkey;
@@ -19,7 +18,6 @@ class Level1 extends GameScene
 	private var size:Point;
 	private var spawnTimer:Float;
 	private var ground:Ground;
-	private var lifeBar:LifeBar;
 	
 	override public function begin() 
 	{
@@ -31,10 +29,7 @@ class Level1 extends GameScene
 		// add background + world size
 		ground = new Ground(0, 0, size.x, size.y);
 		add(ground);
-				
-		//life bar
-		lifeBar = new LifeBar(5, 5);
-		add(lifeBar);
+		
 		
 		// add player + passing walkable limits (in px)
 		player = new Player(0, 72, 			// origin pos, y = 4*16 +8 = 72
@@ -42,7 +37,6 @@ class Level1 extends GameScene
 							size.x * 16, 120); // max limits, yMax = 5*16 +8 +32= 120
 		player.setVelocityStep(0, 16);
 		player.setVelocityBase(2, 0);
-		player.setLifeBar(lifeBar);
 		add(player);
 		
 		// add follow cam and stick it to the player + passing world size (in px)
@@ -54,6 +48,7 @@ class Level1 extends GameScene
 
 		
 		// magic offset // TODO ! 
+		GameScene.camVibrator.setY( -8);
 		HXP.camera.y -= 8;
 		HXP.screen.color = 0x38e1e9; // sky color
 		
@@ -67,8 +62,13 @@ class Level1 extends GameScene
         if (spawnTimer < 0)
             spawn();
 			
+		// loosing condition
+		if (player.hp <= 0 ) {
+			remove(player);
+			HXP.log("You loose, Game over");
+		}
+			
         super.update();
-		//HXP.log(HXP.camera);
     }
 	
 	private function spawn()
@@ -77,6 +77,6 @@ class Level1 extends GameScene
         var x:Float = player.x + HXP.width;
 		var y:Float = row * 16 + 56; 
 		add(new GroundMonkey(x, y)); //TODO
-		spawnTimer = 0.1;
+		spawnTimer = 0.9;
     }
 }

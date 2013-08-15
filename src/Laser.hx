@@ -4,7 +4,7 @@ import com.haxepunk.Entity;
 import com.haxepunk.graphics.Image;
 import com.haxepunk.HXP;
 import src.units.Enemy;
-import defines.Vars;
+import defines.GV;
 
 /**
  * ...
@@ -19,13 +19,13 @@ class Laser extends Entity
 	public function new(x:Float, y:Float) 
 	{
 		super(x, y);
-		var i:Image = Image.createRect(64, 4, 0xFF0000, 0.6);
+		var i:Image = Image.createRect(64, 4, 0xFF0000, 0.7);
 		//i.angle = -10;
 		graphic = i;
-		layer = Vars.layerBullets;
+		layer = GV.layerBullets;
 		
 		setHitbox(64, 4);
-		type = "laser";
+		type = GV.laserTag;
 	}
 	
 	public override function moveCollideX(e:Entity)
@@ -52,7 +52,7 @@ class Laser extends Entity
     public override function update()
     {
 		updateTimeToLive();
-		moveBy(10, 0, "enemy");
+		moveBy(10, 0, GV.enemyTag);
         super.update();
     }
 	

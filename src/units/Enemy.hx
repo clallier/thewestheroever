@@ -3,7 +3,7 @@ package src.units;
 import com.haxepunk.Entity;
 import com.haxepunk.HXP;
 import com.haxepunk.graphics.Spritemap;
-import defines.Vars;
+import defines.GV;
 import GameScene;
 
 /**
@@ -15,6 +15,7 @@ class Enemy extends Entity
 	private var hp:Int;
 	private var timeLived:Float;
 	private var sprite:Spritemap;
+	private var cost:Int;
 	
 	private function new(x:Float, y:Float) 
 	{
@@ -23,11 +24,13 @@ class Enemy extends Entity
 		// base HP
 		hp = 1;
 		// set type for collision
-		type = "enemy"; // TODO 
+		type = GV.enemyTag;
 		// init time lived
 		timeLived = 0;
+		// init cost
+		cost = 100;
 		
-		layer = Vars.layerEnemy;
+		layer = GV.layerEnemy;
 	}
 	
 	// each enemy type should define this 
@@ -63,6 +66,8 @@ class Enemy extends Entity
 			
 			// emit particles
 			GameScene.explosion.explode(centerX, centerY);
+			// update score
+			GameScene.hud.incrementScore(cost);
 			return true;
 		}
 		

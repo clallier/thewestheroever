@@ -5,7 +5,7 @@ import com.haxepunk.graphics.Text;
 import com.haxepunk.HXP;
 import com.haxepunk.math.Vector;
 import flash.geom.Point;
-import defines.Vars;
+import defines.GV;
 
 /**
  * ...
@@ -57,8 +57,8 @@ class FollowCam extends Entity
 	// Check horizontal axis
 	private function followOnX() 
 	{
-		var offSetMax:Float = HXP.width * (1-Vars.camOffset);
-		var offSetMin:Float = HXP.width * Vars.camOffset;
+		var offSetMax:Float = HXP.width * (1-GV.camOffset);
+		var offSetMin:Float = HXP.width * GV.camOffset;
 		var offSet:Float;
 		
 		if (isIncreasing)
@@ -68,29 +68,29 @@ class FollowCam extends Entity
 		
 		// move left
 		if (followTarget.x - HXP.camera.x < offSet && HXP.camera.x > 0) {
-			HXP.camera.x -= Vars.camSpeed;
+			HXP.camera.x -= GV.camSpeed;
 		}
 		
 		//move right
 		else if (followTarget.x - HXP.camera.x >  offSet && 
 		HXP.camera.x + HXP.width < mapWidth) 
 		{
-			HXP.camera.x += Vars.camSpeed;
+			HXP.camera.x += GV.camSpeed;
 		}
 	}
 	
 	private function followOnY() 
 	{	
 		// move down 
-		if (followTarget.y - HXP.camera.y < Vars.camOffset && HXP.camera.y > 0) {
-			HXP.camera.y -= Vars.camSpeed;
+		if (followTarget.y - HXP.camera.y < GV.camOffset && HXP.camera.y > 0) {
+			HXP.camera.y -= GV.camSpeed;
 		}
 		
 		//move up
-		else if ((HXP.camera.y + HXP.height) - (followTarget.y + followTarget.height) < Vars.camOffset && 
+		else if ((HXP.camera.y + HXP.height) - (followTarget.y + followTarget.height) < GV.camOffset && 
 		HXP.camera.y + HXP.height < mapHeight) 
 		{
-			HXP.camera.y += Vars.camSpeed;
+			HXP.camera.y += GV.camSpeed;
 		}
 	}
 }

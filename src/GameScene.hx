@@ -2,6 +2,7 @@ package ;
 
 import com.haxepunk.HXP;
 import com.haxepunk.Scene;
+import gui.HUD;
 import utils.CameraVibrator;
 
 /**
@@ -11,9 +12,12 @@ import utils.CameraVibrator;
 class GameScene extends Scene
 {
 		
-	// static explosions generator
+	// explosions generator
 	public static var explosion:Explosion =	new Explosion();
+	// camera shaker
 	public static var camVibrator:CameraVibrator = new CameraVibrator();
+	// HUD
+	public static var hud:HUD = new HUD(10, 0);
 	
 	// init minimal world
 	override public function begin() 
@@ -24,8 +28,10 @@ class GameScene extends Scene
 		add(explosion);
 		
 		// add cam vibrator
-		camVibrator.setY( -8);
 		add(camVibrator);
+		
+		// add HUD
+		add(hud);
 		
 		//camera config 
 		HXP.screen.scale = 4;

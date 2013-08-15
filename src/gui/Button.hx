@@ -4,7 +4,7 @@ import com.haxepunk.graphics.Text.TextOptions;
 import flash.display.BitmapData;
 import com.haxepunk.utils.Draw;
 import com.haxepunk.graphics.Stamp;
-import defines.Vars;
+import defines.GV;
 import com.haxepunk.HXP;
 import com.haxepunk.utils.Input;
 
@@ -41,7 +41,7 @@ class Button extends Entity
 
 		
 		setHitbox(w, h);
-		layer = Vars.layerGui;
+		layer = GV.layerGui;
 	}
 	
 	private function drawButtonStamp(shadowColor:Int, outlineColor:Int, bgColor:Int):Stamp 

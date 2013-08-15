@@ -1,10 +1,10 @@
 package defines;
 
 /**
- * ...
+ * Global Values
  * @author Godjam - QilinEggs
  */
-class Vars
+class GV
 {
 	// layers
 	public inline static var layerBackground:Int = 5;
@@ -16,4 +16,10 @@ class Vars
 	// cam
 	public inline static var camSpeed:Float = 2;		// px / cycle
 	public inline static var camOffset:Float = 0.1; 	// in %
+	
+	
+	// collision tags
+	public inline static var enemyTag:String = "enemy";
+	public inline static var laserTag:String = "laser";
+	
 }

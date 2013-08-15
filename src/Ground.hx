@@ -4,7 +4,7 @@ import com.haxepunk.Entity;
 import com.haxepunk.graphics.Backdrop;
 import com.haxepunk.graphics.Graphiclist;
 import com.haxepunk.graphics.Tilemap;
-import defines.Vars;
+import defines.GV;
 
 /**
  * Ground - a background entity, just draw the background of the first scene
@@ -36,7 +36,7 @@ class Ground extends Entity
 		tiles.setRect(0, 4, Std.int(w), Std.int(h), 2); //TODO
 		addGraphic(tiles);
 		
-		layer = Vars.layerBackground;
+		layer = GV.layerBackground;
 	}
 	
 }

@@ -5,10 +5,9 @@ import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.HXP;
 import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
-import defines.Vars;
+import defines.GV;
 import flash.geom.Point;
 import GameScene;
-import gui.LifeBar;
 import utils.Color;
 
 /**
@@ -24,8 +23,7 @@ class Player extends Entity
 	private var limitsMax:Point;
 	private var velocityStep:Point; // velocity increment
 	private var velocityBase:Point; // base velocity
-	private var lifeBar:LifeBar;
-	private var hp:Int;
+	public var hp:Float;
 	
 	public function new(x:Float, y:Float, xMin:Float, yMin:Float, xMax:Float, yMax:Float) 
 	{
@@ -42,7 +40,7 @@ class Player extends Entity
         sprite.play("idle");
 		
 		graphic = sprite;
-		layer = Vars.layerPlayer;
+		layer = GV.layerPlayer;
  
 		// setup initial velocity
 		velocity = new Point();
@@ -68,12 +66,7 @@ class Player extends Entity
 		
 		// hp
 		hp = 10;
-	}
-	
-	public function setLifeBar(lifeBar:LifeBar) 
-	{
-		this.lifeBar = lifeBar;
-		lifeBar.setHpMax(hp);
+		GameScene.hud.setHpMax(Std.int(hp));
 	}
 	
 	public function setVelocityStep(xStep:Float, yStep:Float) 
@@ -138,9 +131,6 @@ class Player extends Entity
 			coolDown = 1; //TODO
 			GameScene.camVibrator.vibrate(0.4);
 			changeSkyColor();
-			--hp;
-			lifeBar.updateLifeBar(hp);
-			HXP.log(hp);
 		}
 		else 
 			coolDown -= HXP.elapsed;
@@ -155,16 +145,37 @@ class Player extends Entity
 			velocity.y = 0;
 			
 		moveBy(velocity.x, velocity.y);
-	
 	}
- 
+	
+	private function collideTest()
+    {
+		var e:Entity = collide(GV.enemyTag, x, y);
+		if (e != null) {
+			--hp;
+			scene.remove(e);
+			GameScene.hud.updateLife(Std.int(hp));
+				
+			if (hp <= 0) 
+				GameScene.explosion.explode(centerX, centerY);
+		}
+	}
+	
     override public function update()
     {
+		// moove and shoot 
         handleInput();
-		
 		move();
-        setAnimations();
-	    super.update();
+		
+		// collision test
+		collideTest();
+        
+		// set current animation 
+		setAnimations();
+		
+		// regen 
+		regen();
+	    
+		super.update();
     }
 	
 	private function changeSkyColor() 
@@ -173,6 +184,14 @@ class Player extends Entity
 		h = Std.int( Math.random() * 360 + 1);
 		var color = Color.hsv2Hex(h,255,110);
 		HXP.screen.color = color; // sky color
+	}
+	
+	private function regen()
+	{
+		if(hp >0 && hp < 10)
+			hp += 0.01;
+	
+		GameScene.hud.updateLife(Std.int(hp));
 	}
 	
 }
