@@ -19,11 +19,14 @@ class Player extends Entity
 	private var sprite:Spritemap;
 	private var velocity:Point;
 	private var coolDown:Float;
+	private var coolDownValue:Float;
 	private var limitsMin:Point;
 	private var limitsMax:Point;
 	private var velocityStep:Point; // velocity increment
 	private var velocityBase:Point; // base velocity
 	public var hp:Float;
+	public var inJet:Bool;
+	
 	
 	public function new(x:Float, y:Float, xMin:Float, yMin:Float, xMax:Float, yMax:Float) 
 	{
@@ -32,10 +35,13 @@ class Player extends Entity
 		// create the hero spritemap
         sprite = new Spritemap("gfx/WestHero.png", 14, 32);
 		setHitbox(12, 32);
-        // define animations by passing frames in an array
+        // animations : idle
         sprite.add("idle", [0]);
-        // we set a speed to the walk animation
+        // walk
         sprite.add("walk", [1, 2, 3, 2], 5);
+		// fly
+		sprite.add("jet", [4]);
+		
         // tell the sprite to play the idle animation
         sprite.play("idle");
 		
@@ -47,6 +53,10 @@ class Player extends Entity
 		
 		// init cooldown
 		coolDown = 0;
+		coolDownValue = 1;
+		
+		// init state values
+		inJet = false;
 		
         // defines left and right as arrow keys and ZQSD controls
         Input.define("left", 	[Key.LEFT, 	Key.Q]);
@@ -56,7 +66,7 @@ class Player extends Entity
 		Input.define("shoot", 	[Key.SPACE, Key.E]);
 		
 		// collision type
-		type = "hero";
+		type = GV.playerTag;
 		
 		//limits
 		limitsMin = new Point(xMin, yMin);
@@ -114,8 +124,12 @@ class Player extends Entity
 	
 	private function setAnimations()
     {
+		// in jet 
+		if (inJet == true)
+			sprite.play("jet");
+		
 		// stopped, set animation to idle
-        if (velocity.length == 0) {
+        else if (velocity.length == 0) {
             sprite.play("idle");
         }
 		
@@ -126,9 +140,14 @@ class Player extends Entity
     }
 	
 	private function shoot() {
-		if(coolDown <= 0) {
-			scene.add(new Laser(x + width, y + height / 8));
-			coolDown = 1; //TODO
+		if (coolDown <= 0) {
+			if(velocityBase.x > 0)
+				scene.add(new Laser(x + width, y + height / 8));
+			else if(velocityBase.y < 0)
+				scene.add(new Laser(x + width/2, y , true));
+			
+			
+			coolDown = coolDownValue;
 			GameScene.camVibrator.vibrate(0.4);
 			changeSkyColor();
 		}
@@ -138,10 +157,10 @@ class Player extends Entity
 	
 	private function move()
 	{
-		if (x + velocity.x < limitsMin.x || x+velocity.x+width > limitsMax.x)
+		if ((x + velocity.x < limitsMin.x && velocity.x<0)|| (x+velocity.x+width > limitsMax.x && velocity.x>0))
 			velocity.x = 0;
 			
-		if (y + velocity.y < limitsMin.y || y+velocity.y+height > limitsMax.y)
+		if ((y + velocity.y < limitsMin.y && velocity.y<0) || (y+velocity.y+height > limitsMax.y && velocity.y>0))
 			velocity.y = 0;
 			
 		moveBy(velocity.x, velocity.y);
@@ -162,6 +181,7 @@ class Player extends Entity
 	
     override public function update()
     {
+		//HXP.log(x + " " + y + " cam:" + HXP.camera.x + " " + HXP.camera.y + " HXP:" +HXP.width + " " +HXP.height);
 		// moove and shoot 
         handleInput();
 		move();
@@ -180,8 +200,7 @@ class Player extends Entity
 	
 	private function changeSkyColor() 
 	{
-		var h:Int;
-		h = Std.int( Math.random() * 360 + 1);
+		var h:Int = Std.int( Math.random() * 360 + 1);
 		var color = Color.hsv2Hex(h,255,110);
 		HXP.screen.color = color; // sky color
 	}
@@ -192,6 +211,11 @@ class Player extends Entity
 			hp += 0.01;
 	
 		GameScene.hud.updateLife(Std.int(hp));
+	}
+	
+	private function boost()
+	{
+		coolDownValue = 0.2; // X10 !
 	}
 	
 }

@@ -12,27 +12,23 @@ import defines.GV;
  */
 class Ground extends Entity
 {
-	private var bg0:Backdrop;
-	private var bg1:Backdrop;
-	private var tiles:Tilemap;
-	
 	public function new(x:Float, y:Float, w:Float, h:Float) 
 	{
 		super(x, y);
 		
 		//bg 0
-		bg1 = new Backdrop("gfx/bg0.png", true, false);
-		bg1.scrollX = 0.1; //TODO
-		addGraphic(bg1);
+		var bg:Backdrop = new Backdrop("gfx/bg0.png", true, false);
+		bg.scrollX = 0.1; //TODO
+		addGraphic(bg);
 		
 		//bg 1
-		bg1 = new Backdrop("gfx/bg1.png", true, false);
-		bg1.y = 16; //TODO
-		bg1.scrollX = 0.2; //TODO
-		addGraphic(bg1);
+		bg = new Backdrop("gfx/bg1.png", true, false);
+		bg.y = 16; //TODO
+		bg.scrollX = 0.2; //TODO
+		addGraphic(bg);
 		
 		// ground
-		tiles = new Tilemap("gfx/GroundTiles.png", Std.int(w) * 16, 480, 16, 16);
+		var tiles:Tilemap = new Tilemap("gfx/GroundTiles.png", Std.int(w) * 16, 480, 16, 16);
 		tiles.setRect(0, 4, Std.int(w), Std.int(h), 2); //TODO
 		addGraphic(tiles);
 		

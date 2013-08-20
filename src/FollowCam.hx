@@ -14,20 +14,42 @@ import defines.GV;
 class FollowCam extends Entity
 {
 	// the entity to follow
-	private var followTarget:Entity = null;
+	private var target:Entity = null;
 	
 	// permit to choose the scroll axis
 	private var isStickedOnY:Bool;
 	private var isIncreasing:Bool;
-	private	var mapWidth:Float;
-	private	var mapHeight:Float;
-	override public function new(followTarget:Entity, xMax:Float, yMax:Float) 
+	private	var xMax:Float;
+	private	var yMax:Float;
+	private	var mapLockX:Float;
+	private	var mapLockY:Float;
+	
+	override public function new(target:Entity, xMax:Float, yMax:Float) 
 	{
-		this.followTarget = followTarget;
-		super(followTarget.x, followTarget.y);
+		this.target = target;
+		super(target.x, target.y);
 		setScrolling(false, true);
-		mapWidth = xMax;
-		mapHeight = yMax;
+		this.xMax = xMax;
+		this.yMax = yMax;
+	
+		HXP.camera.x = target.x;
+		if (target.x > xMax)
+			HXP.camera.x = xMax;
+			
+		HXP.camera.y = target.y;
+		if (target.y > yMax)
+			HXP.camera.y = yMax;
+			
+	}
+	
+	public function lockX(val:Int) {
+		HXP.camera.x = val;
+		mapLockX = val;
+	}
+	
+	public function lockY(val:Int) {
+		HXP.camera.y = val;
+		mapLockY = val;
 	}
 	
 	/**
@@ -42,7 +64,9 @@ class FollowCam extends Entity
 	
 	public override function update()
 	{	
-		if (followTarget != null) {
+		//HXP.log(HXP.camera.x + " " + HXP.camera.y + " HXP:" +HXP.width + " " +HXP.heigh);
+		
+		if (target != null) {
 			// if camera should stick target on Y 
 			if(isStickedOnY == true )
 				followOnY();
@@ -57,40 +81,26 @@ class FollowCam extends Entity
 	// Check horizontal axis
 	private function followOnX() 
 	{
-		var offSetMax:Float = HXP.width * (1-GV.camOffset);
-		var offSetMin:Float = HXP.width * GV.camOffset;
-		var offSet:Float;
+		if (isIncreasing && target.x+HXP.width < xMax)
+			HXP.camera.x = HXP.lerp(HXP.camera.x, target.x-5);
+		else if (isIncreasing == false && HXP.camera.x > 0)
+			HXP.camera.x = HXP.lerp(HXP.camera.x, target.x+90);
 		
-		if (isIncreasing)
-			offSet = offSetMin;
-		else
-			offSet = offSetMax - followTarget.width;
-		
-		// move left
-		if (followTarget.x - HXP.camera.x < offSet && HXP.camera.x > 0) {
-			HXP.camera.x -= GV.camSpeed;
-		}
-		
-		//move right
-		else if (followTarget.x - HXP.camera.x >  offSet && 
-		HXP.camera.x + HXP.width < mapWidth) 
-		{
-			HXP.camera.x += GV.camSpeed;
-		}
+		// recenter after a shake
+		if (HXP.camera.y != mapLockY)
+			HXP.camera.y = HXP.lerp(HXP.camera.y, mapLockY);
 	}
 	
 	private function followOnY() 
-	{	
-		// move down 
-		if (followTarget.y - HXP.camera.y < GV.camOffset && HXP.camera.y > 0) {
-			HXP.camera.y -= GV.camSpeed;
-		}
+	{		
+		if (isIncreasing && target.y+HXP.height< yMax)
+			HXP.camera.y = HXP.lerp(HXP.camera.y, target.y+90);
+		else if (isIncreasing == false && HXP.camera.y > 0)
+			HXP.camera.y = HXP.lerp(HXP.camera.y, target.y-90);
 		
-		//move up
-		else if ((HXP.camera.y + HXP.height) - (followTarget.y + followTarget.height) < GV.camOffset && 
-		HXP.camera.y + HXP.height < mapHeight) 
-		{
-			HXP.camera.y += GV.camSpeed;
-		}
+		// recenter after a shake
+		if (HXP.camera.x != mapLockX)
+			HXP.camera.x = HXP.lerp(HXP.camera.x, mapLockX);
+		
 	}
 }

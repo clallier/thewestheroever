@@ -1,11 +1,13 @@
 package levels;
 import com.haxepunk.HXP;
 import flash.geom.Point;
-import gui.Button;
 import src.FollowCam;
 import src.Ground;
-import src.units.GroundMonkey;
 import src.units.Player;
+import triggers.Booster;
+import triggers.EnterInJet;
+import triggers.ReachJetZone;
+import defines.GV;
 
 /**
  * ...
@@ -15,53 +17,43 @@ class Level1 extends GameScene
 {
 	private var player:Player;
 	private var followCam:FollowCam;
-	private var size:Point;
-	private var spawnTimer:Float;
-	private var ground:Ground;
+	private var booster:Booster;
 	
 	override public function begin() 
 	{
 		super.begin();
 		
-		//world size
+		//world size (in tiles)
 		size = new Point(250, 3);
 		
 		// add background + world size
-		ground = new Ground(0, 0, size.x, size.y);
-		add(ground);
+		add(new Ground(0, 0, size.x, size.y));
 		
 		
 		// add player + passing walkable limits (in px)
 		player = new Player(0, 72, 			// origin pos, y = 4*16 +8 = 72
 							0, 56, 			// min limits, yMin = 3*16 +8 = 56 
-							size.x * 16, 120); // max limits, yMax = 5*16 +8 +32= 120
-		player.setVelocityStep(0, 16);
+							size.x * k, 120); // max limits, yMax = 5*16 +8 +32= 120
+		player.setVelocityStep(0, k);
 		player.setVelocityBase(2, 0);
 		add(player);
 		
 		// add follow cam and stick it to the player + passing world size (in px)
-		followCam = new FollowCam(player, size.x*16, size.y*16);
+		followCam = new FollowCam(player, size.x * k, size.y * k);
+		followCam.lockY(Std.int(-k/2));
 		add(followCam);
 		
-		// 10 sec before the begin of spawning enemies
-		spawnTimer = 0;
-
+		//triggers
+		booster = new Booster(150 * k, 72);
+		add(booster);
+		add(new ReachJetZone(235 * k, 72, booster));
+		add(new EnterInJet(247 * k, 72));
 		
-		// magic offset // TODO ! 
-		GameScene.camVibrator.setY( -8);
-		HXP.camera.y -= 8;
 		HXP.screen.color = 0x38e1e9; // sky color
-		
-		//var btn:Button = new Button( "Start", 10, 10, 30, 10, changeSkyColor);
-		//add(btn);
 	}
 	
 	override public function update() 
 	{
-        spawnTimer -= HXP.elapsed;
-        if (spawnTimer < 0)
-            spawn();
-			
 		// loosing condition
 		if (player.hp <= 0 ) {
 			remove(player);
@@ -69,14 +61,5 @@ class Level1 extends GameScene
 		}
 			
         super.update();
-    }
-	
-	private function spawn()
-    {
-		var row:Int = Math.round( Math.random() * 2);
-        var x:Float = player.x + HXP.width;
-		var y:Float = row * 16 + 56; 
-		add(new GroundMonkey(x, y)); //TODO
-		spawnTimer = 0.9;
     }
 }

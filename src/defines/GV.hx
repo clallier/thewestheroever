@@ -6,6 +6,9 @@ package defines;
  */
 class GV
 {
+	// tile size
+	public inline static var k:Int = 16;
+	
 	// layers
 	public inline static var layerBackground:Int = 5;
 	public inline static var layerBullets:Int = 4;
@@ -13,13 +16,10 @@ class GV
 	public inline static var layerEnemy:Int = 2;
 	public inline static var layerGui:Int = 1;
 	
-	// cam
-	public inline static var camSpeed:Float = 2;		// px / cycle
-	public inline static var camOffset:Float = 0.1; 	// in %
-	
-	
 	// collision tags
 	public inline static var enemyTag:String = "enemy";
 	public inline static var laserTag:String = "laser";
+	public inline static var playerTag:String = "player";
+	
 	
 }

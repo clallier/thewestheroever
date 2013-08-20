@@ -5,6 +5,7 @@ import com.haxepunk.graphics.Image;
 import com.haxepunk.HXP;
 import src.units.Enemy;
 import defines.GV;
+import GameScene;
 
 /**
  * ...
@@ -15,26 +16,38 @@ class Laser extends Entity
 
 	// Time to live (in s) 
 	private var ttl:Float = 1;
+	private var isVertical:Bool;
 	
-	public function new(x:Float, y:Float) 
+	public function new(x:Float, y:Float, isVertical:Bool = false) 
 	{
 		super(x, y);
-		var i:Image = Image.createRect(64, 4, 0xFF0000, 0.7);
-		//i.angle = -10;
+		this.isVertical = isVertical;
+		
+		var w:Int = 64;
+		var h:Int = 4;
+		
+		if (isVertical) {
+			w = 4;
+			h = 64;
+		}
+			
+		var i:Image = Image.createRect(w, h, 0xFF0000, 0.7);
 		graphic = i;
 		layer = GV.layerBullets;
 		
-		setHitbox(64, 4);
+		setHitbox(w, h);
 		type = GV.laserTag;
 	}
 	
-	public override function moveCollideX(e:Entity)
+	private function collideTest()
     {
 		// remove itself
         // scene.remove(this); //KILL THEM ALL! 
+		
+		var e:Entity = collide(GV.enemyTag, x, y);
         
 		// if e is an enemy, hurt it
-		if (Std.is(e, Enemy)) {
+		if (e != null && Std.is(e, Enemy)) {
 			Reflect.callMethod(e, Reflect.field(e,"hit"), []);
 		}
 		
@@ -51,9 +64,19 @@ class Laser extends Entity
  
     public override function update()
     {
+		var mx:Int = 10;
+		var my:Int = 0;
+		
+		if (isVertical) {
+			mx = 0;
+			my = -10;
+		}
+		
 		updateTimeToLive();
-		moveBy(10, 0, GV.enemyTag);
-        super.update();
+		
+		moveBy(mx, my);
+        collideTest();
+		super.update();
     }
 	
 }

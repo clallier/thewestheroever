@@ -63,7 +63,7 @@ class HUD extends Entity
 		Draw.setTarget(buffer);
 		
 		//life
-		Draw.text("life", 0, 0, {size:8, color:0x222222});
+		Draw.text("life", 0, 0, {size:8, color:0xd5d5d5});
 		
 		// outline rect
 		//top
@@ -86,7 +86,7 @@ class HUD extends Entity
 		}
 		
 		// score 
-		Draw.text("score :" + score, 70, 0, {size:8, color:0x222222});
+		Draw.text("score :" + score, 70, 0, {size:8, color:0xd5d5d5});
 		
 		
 		texture = new Stamp(buffer);
