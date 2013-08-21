@@ -1,12 +1,13 @@
 package utils;
 
+import com.haxepunk.HXP;
 /**
  * ...
  * @author Godjam - QilinEggs
  */
 class Color
 {
-	public static function hsv2Hex(h:Int, s:Int, v:Int): Int
+	private static function hsv2Hex(h:Int, s:Int, v:Int): Int
 	{
 		var i:Int = 0;
 		var f=0, p=0, q=0, t=0;
@@ -63,5 +64,25 @@ class Color
 	
 		var hexColor = (r & 0xFF) << 16 | (g & 0xFF) << 8 | (b & 0xFF);
 		return hexColor;
-}
 	}
+	
+	/**
+	 * change the screen color using a random color
+	 */
+	public static function randomSkyColor() 
+	{
+		var h:Int = Std.int( Math.random() * 360 + 1);
+		var color = Color.hsv2Hex(h,255,110);
+		HXP.screen.color = color; // sky color
+	}
+	
+	/**
+	 * fade the screen color to the given color
+	 * Use HXP.colorLerp() so use 0xaarrggbb colors
+	 * @param	color
+	 */
+	public static function fadeSkyColor(color:Int) 
+	{
+		HXP.screen.color = HXP.colorLerp(HXP.screen.color, color, 0.5);
+	}
+}

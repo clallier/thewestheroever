@@ -7,7 +7,6 @@ import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
 import defines.GV;
 import flash.geom.Point;
-import GameScene;
 import utils.Color;
 
 /**
@@ -76,7 +75,6 @@ class Player extends Entity
 		
 		// hp
 		hp = 10;
-		GameScene.hud.setHpMax(Std.int(hp));
 	}
 	
 	public function setVelocityStep(xStep:Float, yStep:Float) 
@@ -144,12 +142,13 @@ class Player extends Entity
 			if(velocityBase.x > 0)
 				scene.add(new Laser(x + width, y + height / 8));
 			else if(velocityBase.y < 0)
-				scene.add(new Laser(x + width/2, y , true));
+				scene.add(new Laser(x + halfWidth, y - height - 32               
+				, 0, -1));
 			
 			
 			coolDown = coolDownValue;
-			GameScene.camVibrator.vibrate(0.4);
-			changeSkyColor();
+			GV.camVibrator.vibrate(0.4);
+			Color.randomSkyColor();
 		}
 		else 
 			coolDown -= HXP.elapsed;
@@ -170,12 +169,8 @@ class Player extends Entity
     {
 		var e:Entity = collide(GV.enemyTag, x, y);
 		if (e != null) {
-			--hp;
 			scene.remove(e);
-			GameScene.hud.updateLife(Std.int(hp));
-				
-			if (hp <= 0) 
-				GameScene.explosion.explode(centerX, centerY);
+			hit();
 		}
 	}
 	
@@ -198,24 +193,26 @@ class Player extends Entity
 		super.update();
     }
 	
-	private function changeSkyColor() 
-	{
-		var h:Int = Std.int( Math.random() * 360 + 1);
-		var color = Color.hsv2Hex(h,255,110);
-		HXP.screen.color = color; // sky color
-	}
-	
 	private function regen()
 	{
 		if(hp >0 && hp < 10)
 			hp += 0.01;
 	
-		GameScene.hud.updateLife(Std.int(hp));
+		GV.hud.updateLife(Std.int(hp));
 	}
 	
-	private function boost()
+	public function hit() 
 	{
-		coolDownValue = 0.2; // X10 !
+		--hp;
+		GV.hud.updateLife(Std.int(hp));
+			
+		if (hp <= 0) 
+			GV.explosion.explode(centerX, centerY);
+	}
+	
+	public function boost()
+	{
+		coolDownValue = 0.2; // X5 !
 	}
 	
 }

@@ -4,8 +4,8 @@ import com.haxepunk.Entity;
 import com.haxepunk.graphics.Image;
 import com.haxepunk.HXP;
 import src.units.Enemy;
+import src.units.Player;
 import defines.GV;
-import GameScene;
 
 /**
  * ...
@@ -16,19 +16,27 @@ class Laser extends Entity
 
 	// Time to live (in s) 
 	private var ttl:Float = 1;
-	private var isVertical:Bool;
+	private var xDir:Int;
+	private var yDir:Int;
+	private var lenght:Int;
 	
-	public function new(x:Float, y:Float, isVertical:Bool = false) 
+	public function new(x:Float, y:Float, xDir:Int = 1, yDir:Int = 0, lenght:Int=64 ) 
 	{
 		super(x, y);
-		this.isVertical = isVertical;
+		this.xDir = xDir;
+		this.yDir = yDir;
+		this.lenght = lenght;
 		
-		var w:Int = 64;
+		// force vertical / horizontal laser
+		if (xDir != 0)
+			yDir = 0;
+		
+		var w:Int = lenght;
 		var h:Int = 4;
 		
-		if (isVertical) {
+		if (yDir != 0) {
 			w = 4;
-			h = 64;
+			h = lenght;
 		}
 			
 		var i:Image = Image.createRect(w, h, 0xFF0000, 0.7);
@@ -41,14 +49,17 @@ class Laser extends Entity
 	
 	private function collideTest()
     {
-		// remove itself
-        // scene.remove(this); //KILL THEM ALL! 
-		
-		var e:Entity = collide(GV.enemyTag, x, y);
+		var list:Array<String> = [GV.enemyTag, GV.playerTag];
+		var e:Entity = collideTypes(list, x, y);
         
 		// if e is an enemy, hurt it
 		if (e != null && Std.is(e, Enemy)) {
 			Reflect.callMethod(e, Reflect.field(e,"hit"), []);
+		}
+		
+		if (e != null && Std.is(e, Player)) {
+			Reflect.callMethod(e, Reflect.field(e, "hit"), []);
+			scene.remove(this); // emove itself
 		}
 		
 		return true;
@@ -64,12 +75,14 @@ class Laser extends Entity
  
     public override function update()
     {
-		var mx:Int = 10;
-		var my:Int = 0;
+		// horizontal laser
+		var mx:Float = 0.2 * lenght * xDir; // speed depends of lenght and dir
+		var my:Float = 0;
 		
-		if (isVertical) {
+		// vertical 
+		if (yDir != 0) {
 			mx = 0;
-			my = -10;
+			my = 0.2 * lenght * yDir;
 		}
 		
 		updateTimeToLive();

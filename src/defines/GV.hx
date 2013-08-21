@@ -1,4 +1,7 @@
 package defines;
+import gui.HUD;
+import utils.CameraVibrator;
+import Explosion;
 
 /**
  * Global Values
@@ -6,6 +9,13 @@ package defines;
  */
 class GV
 {
+	// explosions generator
+	public static var explosion:Explosion =	new Explosion();
+	// camera shaker
+	public static var camVibrator:CameraVibrator = new CameraVibrator();
+	// HUD
+	public static var hud:HUD = new HUD(5, 0);
+	
 	// tile size
 	public inline static var k:Int = 16;
 	
@@ -14,7 +24,8 @@ class GV
 	public inline static var layerBullets:Int = 4;
 	public inline static var layerPlayer:Int = 3;
 	public inline static var layerEnemy:Int = 2;
-	public inline static var layerGui:Int = 1;
+	public inline static var layerBoss:Int = 1;
+	public inline static var layerGui:Int = 0;
 	
 	// collision tags
 	public inline static var enemyTag:String = "enemy";

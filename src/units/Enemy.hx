@@ -4,7 +4,6 @@ import com.haxepunk.Entity;
 import com.haxepunk.HXP;
 import com.haxepunk.graphics.Spritemap;
 import defines.GV;
-import GameScene;
 
 /**
  * ...
@@ -15,7 +14,7 @@ class Enemy extends Entity
 	private var hp:Int;
 	private var timeLived:Float;
 	private var sprite:Spritemap;
-	private var cost:Int;
+	private var cost:Float;
 	
 	private function new(x:Float, y:Float) 
 	{
@@ -37,6 +36,16 @@ class Enemy extends Entity
 	private function move() {};
 	private function shoot() {};
 	
+	function death():Void 
+	{
+		scene.remove(this);
+		
+		// emit particles
+		GV.explosion.explode(centerX, centerY);
+		// update score
+		GV.hud.incrementScore(Std.int(cost));
+	}
+	
 	
 	override public function update() 
 	{
@@ -48,7 +57,9 @@ class Enemy extends Entity
 			shoot();
 			checkForVisibility();
 			timeLived += HXP.elapsed;
-		}
+			cost *= 0.999; // lost 0.01% value
+		} else 
+			death();
 	}
 	
 	/*
@@ -61,15 +72,8 @@ class Enemy extends Entity
 	
 	public function isDead() : Bool
 	{
-		if (hp <= 0) {
-			scene.remove(this);
-			
-			// emit particles
-			GameScene.explosion.explode(centerX, centerY);
-			// update score
-			GameScene.hud.incrementScore(cost);
+		if (hp <= 0)
 			return true;
-		}
 		
 		return false;
 	}

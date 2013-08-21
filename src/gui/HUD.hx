@@ -15,25 +15,18 @@ class HUD extends Entity
 {
 
 	private var texture:Stamp;
-	private var hpMax:Int;
-	private var hpCur:Int;
+	private var hpCurHero:Int;
+	private var hpCurBoss:Int;
 	public var score:Int;
 	
 	override public function added () 
 	{
 		super.added();
-		this.hpMax = 10;
 		this.score = 0;
-		updateGraphic(hpMax, score);
+		this.hpCurBoss = -1;
+		updateGraphic(10, score, hpCurBoss);
 		layer = GV.layerGui;
 	}
-	
-	public function setHpMax(hpMax:Int)
-	{
-		this.hpMax = hpMax;
-		updateLife(hpMax);
-	}
-	
 	
 	public function incrementScore(incr:Int)
 	{
@@ -41,29 +34,65 @@ class HUD extends Entity
 			return;
 			
 		score += incr;
-		updateGraphic(hpCur, score);
+		updateGraphic(hpCurHero, score, hpCurBoss);
 	}
 	
 	public function updateLife(hpCur:Int)
 	{
 		// if hp haven't changed
-		if (this.hpCur == hpCur)
+		if (this.hpCurHero == hpCur)
 			return;
 			
-		updateGraphic(hpCur, score);
+		updateGraphic(hpCur, score, hpCurBoss);
 		
 		// save hp value
-		this.hpCur = hpCur;
+		this.hpCurHero = hpCur;
 	}
 	
-	private function updateGraphic(hpCur:Int, score:Int) {
+	
+	public function updateBossLife(hpCur:Int)
+	{
+		// if hp haven't changed
+		if (this.hpCurBoss == hpCur)
+			return;
+			
+		updateGraphic(hpCurHero, score, hpCur);
+		
+		// save hp value
+		this.hpCurBoss = hpCur;
+	}
+	
+	private function updateGraphic(hpCur1:Int, score:Int, hpCur2:Int) {
 		
 		var w = 50, h = 5, x = 14, y=3;
-		var buffer:BitmapData = new BitmapData(w+x+60, h+y+2, true, 0);
+		var buffer:BitmapData = new BitmapData(2*w+x+70, h+y+2, true, 0);
 		Draw.setTarget(buffer);
 		
 		//life
 		Draw.text("life", 0, 0, {size:8, color:0xd5d5d5});
+		drawLifeBar(x, y, w, h, hpCur1, 10, 0x16e032);
+		
+		// score 
+		Draw.text("score:" + score, 70, 0, {size:8, color:0xd5d5d5});
+		
+		if (hpCur2 != -1) {
+			// set offset for drawing
+			x = 130;
+			drawLifeBar(x, y, w, h, hpCur2, 100, 0xff0000);
+		}
+		
+		texture = new Stamp(buffer);
+		texture.scrollX = texture.scrollY = 0;
+		graphic = texture;
+	}
+	
+	function drawLifeBar(x:Int, y:Int, w:Int, h:Int, lifeCur:Int, lifeMax:Int, color:Int)
+	{
+		if (lifeMax == 0)
+			return;
+			
+		if (lifeCur > lifeMax)
+			lifeCur = lifeMax;
 		
 		// outline rect
 		//top
@@ -79,19 +108,11 @@ class HUD extends Entity
 		Draw.line(x+1, y+h+1, x+w-2, y+h+1, 0xd5d5d5);
 		
 		// life bar
-		if(hpMax != 0) {
-			var p = Std.int(hpCur / hpMax * w) - 2;
+		if(lifeMax != 0) {
+			var p = Std.int(lifeCur / lifeMax * w) - 2;
 			if (p < 0)	p = 0;
-			Draw.rect(x+1, y+1, p, h-1, 0x16e032);
+			Draw.rect(x+1, y+1, p, h-1, color);
 		}
-		
-		// score 
-		Draw.text("score :" + score, 70, 0, {size:8, color:0xd5d5d5});
-		
-		
-		texture = new Stamp(buffer);
-		texture.scrollX = texture.scrollY = 0;
-		graphic = texture;
 	}
 	
 	
