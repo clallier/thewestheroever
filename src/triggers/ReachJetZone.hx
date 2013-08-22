@@ -18,9 +18,9 @@ class ReachJetZone extends Entity
 	public function new(x:Float, y:Float, monkeyEmiter:Entity) 
 	{
 		super(x, y);
-		graphic = Image.createRect(10, 30, 0x00FF00, 1);
+		//graphic = Image.createRect(10, 30, 0x00FF00, 1);
+		//layer = GV.layerPlayer;
 		setHitbox(10, 30);
-		layer = GV.layerPlayer;
 		this.monkeyEmiter = monkeyEmiter;
 	}
 	

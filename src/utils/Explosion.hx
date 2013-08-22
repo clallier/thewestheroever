@@ -1,4 +1,4 @@
-package ;
+package utils;
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Emitter;
 import flash.display.BitmapData;
@@ -33,16 +33,14 @@ class Explosion extends Entity
 		// base explosion
 		emitter.newType("explosion", [0]);
 		emitter.setMotion("explosion", 0, 50, 1, 360, -50, 1, Ease.quadOut);
-		//emitter.setColor("explosion", 0xffffff     , 0x556665, Ease.quadOut);
 		emitter.setAlpha("explosion", 1, 0.1);
 		
-		// big explosion
-		/*
-		emitter.newType("explosion", [0]);
-		emitter.setMotion("explosion", 0, 15, 0.5, 360, -5, 1, Ease.quadOut);
-
-		emitter.setAlpha("explosion", 1, 0.1);
-		*/
+		// smoke
+		emitter.newType("smoke", [0]);
+		emitter.setMotion("smoke", 60, 90, 0.5, 120, -150, 0.4, Ease.quadOut);
+		emitter.setColor("smoke", 0xff0000, 0x000000);
+		emitter.setAlpha("smoke", 0.8, 0.1);
+	
 		graphic = emitter;
 		layer = GV.layerBullets;
 	}
@@ -52,6 +50,11 @@ class Explosion extends Entity
 		for (i in 0...particles) {
 			emitter.emit("explosion", x, y);
 		}
+	}
+	
+	public function smoke(x:Float, y:Float)
+	{
+		emitter.emit("smoke", x, y);
 	}
 	
 }

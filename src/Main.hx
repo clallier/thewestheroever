@@ -2,9 +2,10 @@ package ;
 
 import com.haxepunk.Engine;
 import com.haxepunk.HXP;
-import levels.Level2;
-import levels.Level1;
 
+import levels.Level1;
+import levels.Level2;
+import levels.Level3;
 /**
  * ...
  * @author Godjam - QilinEggs
@@ -13,8 +14,9 @@ class Main extends Engine
 {
 	
 	override public function init() {
-		HXP.scene = new Level2 ();
+		
 		super.init();
+		HXP.scene = new Level3 ();
 		
 #if debug
 		HXP.console.enable();

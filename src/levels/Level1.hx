@@ -1,14 +1,13 @@
 package levels;
 import com.haxepunk.HXP;
-import com.haxepunk.Scene;
 import defines.GV;
+import elements.Ground;
 import flash.geom.Point;
-import src.FollowCam;
-import src.Ground;
 import src.units.Player;
-import triggers.Booster;
+import triggers.MonkeysTrigger;
 import triggers.EnterInJet;
 import triggers.ReachJetZone;
+import utils.FollowCam;
 
 /**
  * ...
@@ -18,7 +17,7 @@ class Level1 extends GameScene
 {
 	private var player:Player;
 	private var followCam:FollowCam;
-	private var booster:Booster;
+	private var trigger:MonkeysTrigger;
 	
 	override public function begin() 
 	{
@@ -45,9 +44,9 @@ class Level1 extends GameScene
 		add(followCam);
 		
 		//triggers
-		booster = new Booster(150 * GV.k, 72);
-		add(booster);
-		add(new ReachJetZone(235 * GV.k, 72, booster));
+		trigger = new MonkeysTrigger(150 * GV.k, 72);
+		add(trigger);
+		add(new ReachJetZone(230 * GV.k, 72, trigger));
 		add(new EnterInJet(247 * GV.k, 72));
 		
 		HXP.screen.color = 0x38e1e9; // sky color
@@ -56,7 +55,7 @@ class Level1 extends GameScene
 	override public function update() 
 	{
 		// loosing condition
-		if (player.hp <= 0 ) {
+		if (player.getHP() <= 0 ) {
 			remove(player);
 			HXP.log("You loose, Game over");
 		}

@@ -24,7 +24,9 @@ class GameScene extends Scene
 		
 		//camera config 
 		HXP.screen.scale = 4;
-			
+		//FPS
+		HXP.assignedFrameRate = 60;
+		
 		super.begin();
 	}
 	

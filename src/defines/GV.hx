@@ -1,7 +1,7 @@
 package defines;
 import gui.HUD;
 import utils.CameraVibrator;
-import Explosion;
+import utils.Explosion;
 
 /**
  * Global Values
@@ -31,6 +31,12 @@ class GV
 	public inline static var enemyTag:String = "enemy";
 	public inline static var laserTag:String = "laser";
 	public inline static var playerTag:String = "player";
+	
+	// player animation 
+	public inline static var idleAnim:String = "idle";
+	public inline static var walkAnim:String = "walk";
+	public inline static var jetAnim:String = "jet";
+	public inline static var flyAnim:String = "fly";
 	
 	
 }

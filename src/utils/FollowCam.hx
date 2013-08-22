@@ -1,4 +1,4 @@
-package src;
+package utils;
 
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Text;
@@ -82,7 +82,7 @@ class FollowCam extends Entity
 	private function followOnX() 
 	{
 		if (isIncreasing && target.x+HXP.width < xMax)
-			HXP.camera.x = HXP.lerp(HXP.camera.x, target.x-5);
+			HXP.camera.x = HXP.lerp(HXP.camera.x, target.x-10);
 		else if (isIncreasing == false && HXP.camera.x > 0)
 			HXP.camera.x = HXP.lerp(HXP.camera.x, target.x+90);
 		
@@ -94,7 +94,7 @@ class FollowCam extends Entity
 	private function followOnY() 
 	{		
 		if (isIncreasing && target.y+HXP.height< yMax)
-			HXP.camera.y = HXP.lerp(HXP.camera.y, target.y+90);
+			HXP.camera.y = HXP.lerp(HXP.camera.y, target.y);
 		else if (isIncreasing == false && HXP.camera.y > 0)
 			HXP.camera.y = HXP.lerp(HXP.camera.y, target.y-90);
 		

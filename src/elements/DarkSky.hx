@@ -1,10 +1,9 @@
-package ;
+package elements;
 
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Backdrop;
-import defines.GV;
 import com.haxepunk.HXP;
-import src.Laser;
+import defines.GV;
 import utils.Color;
 
 /**
@@ -30,7 +29,7 @@ class DarkSky extends Entity
 		bg.scrollY = 0.16;
 		addGraphic(bg);
 		
-		cd = 0;
+		cd = 3;
 	}
 	
 	
@@ -47,7 +46,7 @@ class DarkSky extends Entity
 		if (cd == 0)
 			cd = 1;
 			
-		cd -= 0.1;
+		cd -= HXP.elapsed;
 	}
 
 	

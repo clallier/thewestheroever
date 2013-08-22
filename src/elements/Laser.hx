@@ -1,4 +1,4 @@
-package src;
+package elements;
 
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Image;

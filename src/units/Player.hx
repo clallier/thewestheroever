@@ -6,6 +6,7 @@ import com.haxepunk.HXP;
 import com.haxepunk.utils.Input;
 import com.haxepunk.utils.Key;
 import defines.GV;
+import elements.Laser;
 import flash.geom.Point;
 import utils.Color;
 
@@ -23,8 +24,11 @@ class Player extends Entity
 	private var limitsMax:Point;
 	private var velocityStep:Point; // velocity increment
 	private var velocityBase:Point; // base velocity
-	public var hp:Float;
-	public var inJet:Bool;
+	private var friction:Float;
+	private var acceleration:Float;
+	private var hp:Float;
+	private var forcedSpriteAnim:String;
+	private var mute:Bool;
 	
 	
 	public function new(x:Float, y:Float, xMin:Float, yMin:Float, xMax:Float, yMax:Float) 
@@ -35,14 +39,18 @@ class Player extends Entity
         sprite = new Spritemap("gfx/WestHero.png", 14, 32);
 		setHitbox(12, 32);
         // animations : idle
-        sprite.add("idle", [0]);
+        sprite.add(GV.idleAnim, [0]);
         // walk
-        sprite.add("walk", [1, 2, 3, 2], 5);
+        sprite.add(GV.walkAnim, [1, 2, 3, 2], 5);
+		// jet
+		sprite.add(GV.jetAnim, [4]);
 		// fly
-		sprite.add("jet", [4]);
+		sprite.add(GV.flyAnim, [5, 6], 5);
 		
-        // tell the sprite to play the idle animation
-        sprite.play("idle");
+        // play the idle animation by default
+        sprite.play(GV.idleAnim);
+		// no anim forced
+		forcedSpriteAnim = "";
 		
 		graphic = sprite;
 		layer = GV.layerPlayer;
@@ -50,12 +58,10 @@ class Player extends Entity
 		// setup initial velocity
 		velocity = new Point();
 		
-		// init cooldown
+		// laser cooldown
 		coolDown = 0;
 		coolDownValue = 1;
-		
-		// init state values
-		inJet = false;
+		mute = false;
 		
         // defines left and right as arrow keys and ZQSD controls
         Input.define("left", 	[Key.LEFT, 	Key.Q]);
@@ -72,6 +78,8 @@ class Player extends Entity
 		limitsMax = new Point(xMax, yMax);
 		velocityStep = new Point(2, 2);
 		velocityBase = new Point(0, 0);
+		friction = 1;
+		acceleration = 0;
 		
 		// hp
 		hp = 10;
@@ -90,18 +98,22 @@ class Player extends Entity
 	// keyboard input : velocity and shooting
     private function handleInput()
     {
-        velocity.x = velocityBase.x;
-		velocity.y = velocityBase.y;
+        velocity.x = HXP.lerp(velocity.x, velocityBase.x, friction);
+		velocity.y = HXP.lerp(velocity.y, velocityBase.y, friction);
  
 		// check for continuous watching
         if (Input.check("left")) 
         {
             velocity.x -= velocityStep.x;
+			// limit speed
+			if (velocity.x <  -velocityStep.x) velocity.x = -velocityStep.x;
         }
  
         if (Input.check("right"))
         {
             velocity.x += velocityStep.x;
+			// limit speed
+			if (velocity.x >  velocityStep.x) velocity.x = velocityStep.x;
         }
 		
         if (Input.pressed("up"))
@@ -118,40 +130,51 @@ class Player extends Entity
 		{
 			shoot();
 		}
+		
+		// increase Y speed if needed
+		velocityBase.y += HXP.elapsed * acceleration;
+		
+		//HXP.log(velocity.y);
     }
 	
 	private function setAnimations()
     {
-		// in jet 
-		if (inJet == true)
-			sprite.play("jet");
+		// forced anim
+		if (forcedSpriteAnim.length != 0)
+			sprite.play(forcedSpriteAnim);
 		
 		// stopped, set animation to idle
         else if (velocity.length == 0) {
-            sprite.play("idle");
+            sprite.play(GV.idleAnim);
         }
 		
 		// moving, set animation to walk
         else {
-            sprite.play("walk");
+            sprite.play(GV.walkAnim);
         }
+		
+		// special cases : flyAnim 
+		if (sprite.currentAnim == GV.flyAnim) {
+			// flip on X
+			if (velocity.x < 0)
+				sprite.flipped = true;
+			else
+				sprite.flipped = false;
+		}
     }
 	
 	private function shoot() {
-		if (coolDown <= 0) {
+		if (coolDown <= 0 && mute == false) {
 			if(velocityBase.x > 0)
 				scene.add(new Laser(x + width, y + height / 8));
 			else if(velocityBase.y < 0)
-				scene.add(new Laser(x + halfWidth, y - height - 32               
-				, 0, -1));
+				scene.add(new Laser(x + halfWidth, y - height - 32, 0, -1));
 			
 			
 			coolDown = coolDownValue;
 			GV.camVibrator.vibrate(0.4);
 			Color.randomSkyColor();
 		}
-		else 
-			coolDown -= HXP.elapsed;
 	}
 	
 	private function move()
@@ -190,7 +213,12 @@ class Player extends Entity
 		// regen 
 		regen();
 	    
+		//update cooldown 
+		coolDown -= HXP.elapsed;
+		
 		super.update();
+		
+		HXP.log(y);
     }
 	
 	private function regen()
@@ -213,6 +241,27 @@ class Player extends Entity
 	public function boost()
 	{
 		coolDownValue = 0.2; // X5 !
+	}
+	
+	public function forceSpriteAnim(anim:String) 
+	{
+		this.forcedSpriteAnim = anim;
+	}
+	
+	public function setFrictionAndAccel(friction:Float=1, accel:Float=0) 
+	{
+		this.friction = friction;
+		this.acceleration = accel;
+	}
+	
+	public function muteLaser(mute:Bool) 
+	{
+		this.mute = mute;
+	}
+	
+	public function getHP() 
+	{
+		return hp;
 	}
 	
 }

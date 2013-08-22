@@ -11,7 +11,7 @@ import defines.GV;
  * ...
  * @author Godjam - QilinEggs
  */
-class Booster extends Entity
+class MonkeysTrigger extends Entity
 {
 	
 	private var spawnTimer:Float;

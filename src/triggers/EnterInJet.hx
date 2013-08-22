@@ -12,10 +12,10 @@ import src.units.Player;
 class EnterInJet extends Entity
 {
 
-		public function new(x:Float, y:Float) 
+	public function new(x:Float, y:Float) 
 	{
 		super(x, y);
-		graphic = Image.createRect(10, 30, 0x00FF00, 1); //TODO use jet img
+		graphic = new Image("gfx/jet.png");
 		setHitbox(10, 30);
 		layer = GV.layerPlayer;
 	}

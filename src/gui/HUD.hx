@@ -15,16 +15,16 @@ class HUD extends Entity
 {
 
 	private var texture:Stamp;
-	private var hpCurHero:Int;
+	private static var hpCurHero:Int = 10;
+	private static var score:Int = 0;
 	private var hpCurBoss:Int;
-	public var score:Int;
+	
 	
 	override public function added () 
 	{
 		super.added();
-		this.score = 0;
 		this.hpCurBoss = -1;
-		updateGraphic(10, score, hpCurBoss);
+		updateGraphic(hpCurHero, score, hpCurBoss);
 		layer = GV.layerGui;
 	}
 	
@@ -40,13 +40,13 @@ class HUD extends Entity
 	public function updateLife(hpCur:Int)
 	{
 		// if hp haven't changed
-		if (this.hpCurHero == hpCur)
+		if (HUD.hpCurHero == hpCur)
 			return;
 			
 		updateGraphic(hpCur, score, hpCurBoss);
 		
 		// save hp value
-		this.hpCurHero = hpCur;
+		HUD.hpCurHero = hpCur;
 	}
 	
 	

@@ -1,9 +1,8 @@
 package src.units;
 
-import flash.geom.Point;
-import com.haxepunk.HXP;
 import com.haxepunk.graphics.Spritemap;
-import src.Laser;
+import com.haxepunk.HXP;
+import elements.Laser;
 
 
 /**
