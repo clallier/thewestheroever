@@ -16,7 +16,7 @@ class Main extends Engine
 	override public function init() {
 		
 		super.init();
-		HXP.scene = new Level3 ();
+		HXP.scene = new Level1 ();
 		
 #if debug
 		HXP.console.enable();

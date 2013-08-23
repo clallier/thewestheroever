@@ -4,6 +4,7 @@ import defines.GV;
 import elements.DarkSky;
 import elements.SunGlasses;
 import flash.geom.Point;
+import gui.InfoText;
 import src.units.Player;
 import triggers.WreckTrigger;
 import units.Princess;
@@ -15,7 +16,8 @@ import utils.FollowCam;
  */
 class Level3 extends GameScene
 {
-
+	var player:Player;
+	
 	public function new() 
 	{
 		super();
@@ -29,7 +31,7 @@ class Level3 extends GameScene
 		add(new DarkSky(0, 20, size.x, size.y));
 		
 		// add player + passing walkable limits (in px)
-		var player:Player = new Player(6 * GV.k, 0,		// origin pos
+		player= new Player(6 * GV.k, 0,		// origin pos
 							0, 0, 							// min limits
 							size.x * GV.k, size.y * GV.k); 	// max limits
 		player.setVelocityStep(2, 0);
@@ -45,15 +47,27 @@ class Level3 extends GameScene
 		followCam.lockX(0);
 		add(followCam);
 		
-		// add trigger
+		// add wreck trigger
 		add(new WreckTrigger(0, 0));
-		// add princess
-		add(new Princess(Math.random() * 12.5 * GV.k, 50 * GV.k));
-		// add sunglasses
-		add(new SunGlasses(Math.random()* 12.5 * GV.k, 10* GV.k));
+		
+		//texts 
+		add(new InfoText(0, 20, "Level 3"));
+		add(new InfoText(0, 100, "Catch the princess !", "spawnPrincess"));
+		add(new InfoText(0, 200, "Catch the sunglasses !", "spawnSunGlasses"));
 		
 		
 		HXP.screen.color = 0xffffff;
+	}
+	
+	function spawnPrincess():Void 
+	{
+		// add princess
+		add(new Princess(Math.random() * 12.5 * GV.k, HXP.camera.y + HXP.height + 10));
+	}
+	
+	function spawnSunGlasses():Void 
+	{
+		add(new SunGlasses(Math.random() * 12.5 * GV.k, HXP.camera.y+ HXP.height + 10));
 	}
 	
 }

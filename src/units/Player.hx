@@ -9,6 +9,8 @@ import defines.GV;
 import elements.Laser;
 import flash.geom.Point;
 import utils.Color;
+import gui.InfoText;
+
 
 /**
  * ...
@@ -106,14 +108,14 @@ class Player extends Entity
         {
             velocity.x -= velocityStep.x;
 			// limit speed
-			if (velocity.x <  -velocityStep.x) velocity.x = -velocityStep.x;
+			if (velocity.x <  -velocityStep.x && velocityStep.x != 0) velocity.x = -velocityStep.x;
         }
  
         if (Input.check("right"))
         {
             velocity.x += velocityStep.x;
 			// limit speed
-			if (velocity.x >  velocityStep.x) velocity.x = velocityStep.x;
+			if (velocity.x >  velocityStep.x && velocityStep.x != 0) velocity.x = velocityStep.x;
         }
 		
         if (Input.pressed("up"))
@@ -217,8 +219,6 @@ class Player extends Entity
 		coolDown -= HXP.elapsed;
 		
 		super.update();
-		
-		HXP.log(y);
     }
 	
 	private function regen()
@@ -241,6 +241,7 @@ class Player extends Entity
 	public function boost()
 	{
 		coolDownValue = 0.2; // X5 !
+		coolDown = 0;
 	}
 	
 	public function forceSpriteAnim(anim:String) 
@@ -259,9 +260,13 @@ class Player extends Entity
 		this.mute = mute;
 	}
 	
-	public function getHP() 
+	public function checkDeathCondition() 
 	{
-		return hp;
+		if (hp <= 0 ) {
+			scene.remove(this);
+			GV.explosion.explode(x, y);
+			scene.add(new InfoText(0, y / GV.k, "You fail!"));
+			// TODO load looose screen
+		}
 	}
-	
 }

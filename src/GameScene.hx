@@ -36,6 +36,5 @@ class GameScene extends Scene
 		remove(GV.camVibrator);
 		remove(GV.hud);
 		super.end();
-	}
-	
+	}	
 }

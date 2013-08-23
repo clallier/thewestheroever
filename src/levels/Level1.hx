@@ -6,8 +6,8 @@ import flash.geom.Point;
 import src.units.Player;
 import triggers.MonkeysTrigger;
 import triggers.EnterInJet;
-import triggers.ReachJetZone;
 import utils.FollowCam;
+import gui.InfoText;
 
 /**
  * ...
@@ -46,20 +46,20 @@ class Level1 extends GameScene
 		//triggers
 		trigger = new MonkeysTrigger(150 * GV.k, 72);
 		add(trigger);
-		add(new ReachJetZone(230 * GV.k, 72, trigger));
 		add(new EnterInJet(247 * GV.k, 72));
 		
 		HXP.screen.color = 0x38e1e9; // sky color
+		
+		//texts
+		add(new InfoText(10, 0, "Arrow to move"));
+		add(new InfoText(40, 0, "Spacebar to shoot"));
+		add(new InfoText(70, 0, "Level 1\n kill all the monkeys"));
+		add(new InfoText(140, 0, "Grab the burger"));
+		add(new InfoText(230, 0, "Enter the jet", "deactiveMonkeysTrigger"));
 	}
 	
-	override public function update() 
+	function deactiveMonkeysTrigger():Void 
 	{
-		// loosing condition
-		if (player.getHP() <= 0 ) {
-			remove(player);
-			HXP.log("You loose, Game over");
-		}
-			
-        super.update();
-    }
+		trigger.active = false;
+	}
 }

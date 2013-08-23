@@ -9,6 +9,7 @@ import defines.GV;
 import gui.HUD;
 import src.units.Player;
 import utils.Color;
+import gui.InfoText;
 
 
 /**
@@ -45,7 +46,7 @@ class SunGlasses extends Entity
 		
 		// no hero 
 		if(hero == null) { 
-			moveBy(0, 3.5, GV.playerTag);	
+			moveBy(0, 2, GV.playerTag);	
 		}
 		
 		// with hero
@@ -65,6 +66,7 @@ class SunGlasses extends Entity
 		if (y <= HXP.camera.y - 10) {
 			scene.remove(this);
 			GV.explosion.explode(x, y); 
+			scene.add(new InfoText(0, y / GV.k, "You fail to catch the glasses!"));
 		}
 		
 	}
@@ -79,7 +81,8 @@ class SunGlasses extends Entity
 			// up score
 			GV.hud.incrementScore(3000); // you got the sunglasses !
 
-			
+			scene.add(new InfoText(0, y / GV.k, "AWESOME!"));
+
 			// follow the hero
 			hero = e;
 			

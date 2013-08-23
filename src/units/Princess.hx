@@ -5,6 +5,7 @@ import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.HXP;
 import defines.GV;
 import gui.HUD;
+import gui.InfoText;
 import src.units.Player;
 import utils.Color;
 
@@ -43,7 +44,7 @@ class Princess extends Entity
 		
 		// no hero 
 		if(hero == null) { 
-			moveBy(0, 3, GV.playerTag);	
+			moveBy(0, 2, GV.playerTag);	
 		}
 		
 		// with hero
@@ -63,9 +64,8 @@ class Princess extends Entity
 		if (y <= HXP.camera.y - 10) {
 			scene.remove(this);
 			GV.explosion.explode(x, y); 
-			//TODO : loose ?
+			scene.add(new InfoText(0, y / GV.k, "You fail to save the princess!"));
 		}
-		
 	}
 	
 	override public function moveCollideY(e:Entity):Bool {
@@ -77,7 +77,9 @@ class Princess extends Entity
 			
 			// up score
 			GV.hud.incrementScore(1000); // you got the princess !
-
+			
+			// add text 
+			scene.add(new InfoText(0, y / GV.k, "Awesome!"));
 			
 			// follow the hero
 			hero = e;

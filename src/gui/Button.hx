@@ -56,7 +56,7 @@ class Button extends Entity
 		// bg rect
 		Draw.rect(1, 1, w-2, h-2, bgColor, 1);
 		//text
-		Draw.text(txt, 0, 0, {size:8, color:0x222222});
+		Draw.text(txt, 0, 0, {size:8, color:GV.textColor});
 		
 		return new Stamp(picture);
 	}
@@ -74,12 +74,10 @@ class Button extends Entity
 			if(Input.mouseReleased)
 			{
 				//trigger the action
-				//HXP.log("trigged!");
-				if (func != null && params!= null)
-					func(params);
-				else if (func != null)
-					func();
-					
+				if (func != null) {
+					if (params == null) params = [];
+					Reflect.callMethod(scene, Reflect.field(scene, func), params);
+				}	
 			}
 		}
 		

@@ -38,5 +38,6 @@ class GV
 	public inline static var jetAnim:String = "jet";
 	public inline static var flyAnim:String = "fly";
 	
-	
+	// text 
+	public inline static var textColor:Int = 0x222222; //0xd5d5d5
 }

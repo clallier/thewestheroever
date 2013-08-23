@@ -5,6 +5,7 @@ import src.units.Player;
 import triggers.BossTrigger;
 import utils.FollowCam;
 import elements.DarkSky;
+import gui.InfoText;
 
 /**
  * ...
@@ -42,5 +43,9 @@ class Level2 extends GameScene
 		
 		// boss trigger
 		add(new BossTrigger(6 * GV.k, 100 * GV.k));
+		
+		//texts
+		add(new InfoText(0, 210, "Level 2 \n Kill the boss \n to deliver your \n princess"));
+		add(new InfoText(0, 70, "HURRY UP!"));
 	}
 }
