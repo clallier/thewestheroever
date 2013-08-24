@@ -3,7 +3,7 @@ package src.units;
 import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.HXP;
 import elements.Laser;
-
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -46,7 +46,11 @@ class SpaceMonkey extends Enemy
 	override private function shoot() 
 	{
 		if (coolDown < 0) {
-			scene.add(new Laser(x, y+height, 0, 1, 10));
+			//add laser
+			scene.add(new Laser(x, y + height, 0, 1, 10));
+			// sfx
+			new Sfx("sfx/monkey_shoot.mp3").play();
+			// re set cooldown 
 			coolDown = 2;
 		}
 		

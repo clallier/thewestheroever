@@ -51,7 +51,7 @@ class Level3 extends GameScene
 		add(new WreckTrigger(0, 0));
 		
 		//texts 
-		add(new InfoText(0, 20, "Level 3"));
+		add(new InfoText(0, 20, "Level 3\n Beware to the wrecks"));
 		add(new InfoText(0, 100, "Catch the princess !", "spawnPrincess"));
 		add(new InfoText(0, 200, "Catch the sunglasses !", "spawnSunGlasses"));
 		
@@ -62,12 +62,12 @@ class Level3 extends GameScene
 	function spawnPrincess():Void 
 	{
 		// add princess
-		add(new Princess(Math.random() * 12.5 * GV.k, HXP.camera.y + HXP.height + 10));
+		add(new Princess(Math.random() * 12.5 * GV.k, HXP.camera.y + HXP.height *2));
 	}
 	
 	function spawnSunGlasses():Void 
 	{
-		add(new SunGlasses(Math.random() * 12.5 * GV.k, HXP.camera.y+ HXP.height + 10));
+		add(new SunGlasses(Math.random() * 12.5 * GV.k, HXP.camera.y+ HXP.height *2));
 	}
 	
 }

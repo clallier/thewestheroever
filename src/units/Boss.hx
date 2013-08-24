@@ -6,6 +6,7 @@ import src.units.Enemy;
 import defines.GV;
 import src.units.SpaceMonkey;
 import utils.Color;
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -118,6 +119,8 @@ class Boss extends Enemy
 			GV.camVibrator.vibrate(0.2);
 			// destroy sky
 			Color.fadeSkyColor(0xffffffff);
+			// sfx
+			new Sfx("sfx/big_explosion.mp3").play();
 		
 			// destroy all enemies
 			var monkeys: Array<Enemy> = new Array<Enemy>();

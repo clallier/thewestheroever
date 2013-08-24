@@ -1,6 +1,7 @@
 package src.units;
 
 import com.haxepunk.Entity;
+import com.haxepunk.graphics.Image;
 import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.HXP;
 import com.haxepunk.utils.Input;
@@ -8,8 +9,11 @@ import com.haxepunk.utils.Key;
 import defines.GV;
 import elements.Laser;
 import flash.geom.Point;
+import flash.geom.Rectangle;
 import utils.Color;
 import gui.InfoText;
+import com.haxepunk.Sfx;
+import levels.Fail;
 
 
 /**
@@ -31,7 +35,7 @@ class Player extends Entity
 	private var hp:Float;
 	private var forcedSpriteAnim:String;
 	private var mute:Bool;
-	
+	private var sunglasses:Image;
 	
 	public function new(x:Float, y:Float, xMin:Float, yMin:Float, xMax:Float, yMax:Float) 
 	{
@@ -135,8 +139,6 @@ class Player extends Entity
 		
 		// increase Y speed if needed
 		velocityBase.y += HXP.elapsed * acceleration;
-		
-		//HXP.log(velocity.y);
     }
 	
 	private function setAnimations()
@@ -172,7 +174,7 @@ class Player extends Entity
 			else if(velocityBase.y < 0)
 				scene.add(new Laser(x + halfWidth, y - height - 32, 0, -1));
 			
-			
+			new Sfx("sfx/player_shoot.mp3").play();
 			coolDown = coolDownValue;
 			GV.camVibrator.vibrate(0.4);
 			Color.randomSkyColor();
@@ -201,20 +203,26 @@ class Player extends Entity
 	
     override public function update()
     {
-		//HXP.log(x + " " + y + " cam:" + HXP.camera.x + " " + HXP.camera.y + " HXP:" +HXP.width + " " +HXP.height);
-		// moove and shoot 
-        handleInput();
-		move();
+		// if alive 
+		if(hp > 0) {
+			// moove and shoot 
+			handleInput();
+			move();
+			
+			// collision test
+			collideTest();
+			
+			// set current animation 
+			setAnimations();
+			
+			// regen 
+			regen();
+		}
 		
-		// collision test
-		collideTest();
-        
-		// set current animation 
-		setAnimations();
+		//if dead & cd is done
+		else if (coolDown < 0)
+			HXP.scene = new Fail();
 		
-		// regen 
-		regen();
-	    
 		//update cooldown 
 		coolDown -= HXP.elapsed;
 		
@@ -232,10 +240,21 @@ class Player extends Entity
 	public function hit() 
 	{
 		--hp;
+		// sfx
+		new Sfx("sfx/player_hit.mp3").play();
+		
+		//update hud
 		GV.hud.updateLife(Std.int(hp));
-			
-		if (hp <= 0) 
+
+		HXP.log(hp);
+		
+		if (hp <= 0) {
 			GV.explosion.explode(centerX, centerY);
+			scene.add(new InfoText(x/ GV.k -1, y / GV.k-1 , "You fail!"));
+			new Sfx("sfx/big_explosion.mp3");
+			graphic = null;
+			coolDown = 3; //3 sec before quit the scene and go to the lose scene
+		}
 	}
 	
 	public function boost()
@@ -244,9 +263,11 @@ class Player extends Entity
 		coolDown = 0;
 	}
 	
-	public function forceSpriteAnim(anim:String) 
+	public function forceSpriteAnim(anim:String, x:Float =-1, y:Float =-1) 
 	{
 		this.forcedSpriteAnim = anim;
+		if (x != -1) this.x = x;
+		if (y != -1) this.y = y;
 	}
 	
 	public function setFrictionAndAccel(friction:Float=1, accel:Float=0) 
@@ -260,13 +281,18 @@ class Player extends Entity
 		this.mute = mute;
 	}
 	
-	public function checkDeathCondition() 
+	public function setYMin(yMin:Float)
 	{
-		if (hp <= 0 ) {
-			scene.remove(this);
-			GV.explosion.explode(x, y);
-			scene.add(new InfoText(0, y / GV.k, "You fail!"));
-			// TODO load looose screen
-		}
+		limitsMin.y = yMin;
+	}
+	
+	public function setSunglasses()
+	{
+		sunglasses = new Image("gfx/sunGlasses.png", new Rectangle(9, 0, 9, 4));
+		sunglasses.relative = true;
+		sunglasses.x = 0;
+		sunglasses.y = 30;
+		sunglasses.angle = 90;
+		addGraphic(sunglasses);
 	}
 }

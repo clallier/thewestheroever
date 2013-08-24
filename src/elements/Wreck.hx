@@ -1,6 +1,7 @@
 package elements;
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Image;
+import com.haxepunk.Sfx;
 import defines.GV;
 import src.units.Player;
 import com.haxepunk.HXP;
@@ -43,6 +44,7 @@ class Wreck extends Entity
 		if (ttl <= 0) {
 			scene.remove(this);
 			GV.explosion.explode(x, y);
+			new Sfx("sfx/wreck_explosion.mp3").play(0.5);
 		}
 		
 	}

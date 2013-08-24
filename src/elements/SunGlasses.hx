@@ -1,6 +1,8 @@
 package elements;
 
 import com.haxepunk.Entity;
+import com.haxepunk.graphics.Image;
+import flash.geom.Rectangle;
 
 import com.haxepunk.Entity;
 import com.haxepunk.graphics.Spritemap;
@@ -10,7 +12,7 @@ import gui.HUD;
 import src.units.Player;
 import utils.Color;
 import gui.InfoText;
-
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -20,25 +22,15 @@ class SunGlasses extends Entity
 {
 
 	private var hero:Entity;
-	private var sprite:Spritemap;
 	
 	public function new(x:Float=0, y:Float=0) 
 	{
 		super(x, y);
-		sprite = new Spritemap("gfx/sunGlasses.png", 9, 4);
+		var image:Image = new Image("gfx/sunGlasses.png", new Rectangle(0,0,9, 4));
 		setHitbox(9, 4);
-        // animations : fly
-        sprite.add(GV.flyAnim, [0]);
-        // idle
-        //sprite.add(GV.flyAnim, [1, 2], 5);
-		sprite.play(GV.flyAnim);
-	
 		// graphic
-		graphic = sprite;
-		layer = GV.layerEnemy; // overlapping with the hero
-		
-		//hero 
-		hero = null;
+		graphic = image;
+		layer = GV.layerEnemy; // over the hero
 	}
 	
 	
@@ -46,34 +38,21 @@ class SunGlasses extends Entity
 		
 		// no hero 
 		if(hero == null) { 
-			moveBy(0, 2, GV.playerTag);	
-		}
-		
-		// with hero
-		else {
-			var xOld:Float = x;
-			x = hero.x + 2;
-			y = hero.y + hero.height - 3; 
-			
-			// x flip
-			if(x-xOld < 0)
-				sprite.flipped = false;
-			else 
-				sprite.flipped = true;
+			moveBy(0, 2.5, GV.playerTag);	
 		}
 		
 		// destroy 
 		if (y <= HXP.camera.y - 10) {
 			scene.remove(this);
 			GV.explosion.explode(x, y); 
-			scene.add(new InfoText(0, y / GV.k, "You fail to catch the glasses!"));
+			scene.add(new InfoText(0, y / GV.k, "Bad! \n-5 in charisma!"));
 		}
 		
 	}
 	
 	override public function moveCollideY(e:Entity):Bool {
-		// we collide with the player (only once)
-		if (e != null && hero == null) {
+		// we collide with the player
+		if (e != null) {
 			
 			// Change sky color 
 			Color.randomSkyColor();
@@ -81,10 +60,18 @@ class SunGlasses extends Entity
 			// up score
 			GV.hud.incrementScore(3000); // you got the sunglasses !
 
+			// text 
 			scene.add(new InfoText(0, y / GV.k, "AWESOME!"));
 
-			// follow the hero
-			hero = e;
+			// sfx 
+			new Sfx("sfx/awesome.mp3").play();
+			
+			// release the graphic
+			scene.remove(this);
+			
+			// set sunglasses to the hero
+			if (Std.is(e, Player))
+				Reflect.callMethod(e, Reflect.field(e,"setSunglasses"), []);
 			
 			return true;
 		}

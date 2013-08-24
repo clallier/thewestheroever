@@ -6,6 +6,7 @@ import com.haxepunk.HXP;
 import src.units.Player;
 import src.units.GroundMonkey;
 import defines.GV;
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -45,7 +46,12 @@ class MonkeysTrigger extends Entity
 			// and boost enemy pop
 			spawnCDValue = 0.1;
 			
+			// graphic
 			graphic = null;
+			
+			// sfx
+			new Sfx("sfx/player_powerup.mp3").play();
+
 		}
 		
 		// spawn enemies

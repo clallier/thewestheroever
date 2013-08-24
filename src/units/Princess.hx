@@ -8,6 +8,7 @@ import gui.HUD;
 import gui.InfoText;
 import src.units.Player;
 import utils.Color;
+import com.haxepunk.Sfx;
 
 
 /**
@@ -80,6 +81,9 @@ class Princess extends Entity
 			
 			// add text 
 			scene.add(new InfoText(0, y / GV.k, "Awesome!"));
+			
+			// sfx
+			new Sfx("sfx/awesome.mp3").play();
 			
 			// follow the hero
 			hero = e;

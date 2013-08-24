@@ -4,6 +4,7 @@ import com.haxepunk.Entity;
 import com.haxepunk.HXP;
 import com.haxepunk.graphics.Spritemap;
 import defines.GV;
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -44,6 +45,9 @@ class Enemy extends Entity
 		GV.explosion.explode(centerX, centerY);
 		// update score
 		GV.hud.incrementScore(Std.int(cost));
+		// sfx
+		new Sfx("sfx/monkey_explode.mp3").play();
+
 	}
 	
 	
@@ -67,7 +71,8 @@ class Enemy extends Entity
 	 * */
 	public function hit() 
 	{
-		hp--;	
+		hp--;
+		new Sfx("sfx/monkey_hit.mp3").play();
 	}
 	
 	public function isDead() : Bool

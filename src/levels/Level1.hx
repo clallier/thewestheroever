@@ -8,6 +8,7 @@ import triggers.MonkeysTrigger;
 import triggers.EnterInJet;
 import utils.FollowCam;
 import gui.InfoText;
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -18,6 +19,7 @@ class Level1 extends GameScene
 	private var player:Player;
 	private var followCam:FollowCam;
 	private var trigger:MonkeysTrigger;
+	private var music:Sfx;
 	
 	override public function begin() 
 	{
@@ -53,13 +55,26 @@ class Level1 extends GameScene
 		//texts
 		add(new InfoText(10, 0, "Arrow to move"));
 		add(new InfoText(40, 0, "Spacebar to shoot"));
-		add(new InfoText(70, 0, "Level 1\n kill all the monkeys"));
-		add(new InfoText(140, 0, "Grab the burger"));
-		add(new InfoText(230, 0, "Enter the jet", "deactiveMonkeysTrigger"));
+		add(new InfoText(70, 0, "Level 1\n GO EAST!", "launchMusic"));
+		add(new InfoText(130, 0, "Grab the burger"));
+		add(new InfoText(220, 0, "Enter the jet", "deactiveMonkeysTrigger"));
+		
+		// music  
+		music = new Sfx("sfx/Beam Me Up.mp3");
+		if (music.playing)
+			music.stop();
+	}
+	
+	function launchMusic():Void
+	{
+		music.play();
 	}
 	
 	function deactiveMonkeysTrigger():Void 
 	{
 		trigger.active = false;
+		player.muteLaser(true);
 	}
+	
+	
 }

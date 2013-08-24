@@ -8,6 +8,7 @@ import units.Boss;
 import src.units.Player;
 import src.units.SpaceMonkey;
 import levels.Level3;
+import com.haxepunk.Sfx;
 
 /**
  * ...
@@ -45,6 +46,10 @@ class BossTrigger extends Entity
 			Reflect.callMethod(e, Reflect.field(e, "boost"), []);
 			// boost boss 
 			boss.boost();
+			
+			//sfx
+			new Sfx("sfx/player_powerup.mp3").play();
+
 			
 			graphic = null;
 		}

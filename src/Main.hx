@@ -2,6 +2,7 @@ package ;
 
 import com.haxepunk.Engine;
 import com.haxepunk.HXP;
+import levels.Fail;
 
 import levels.Level1;
 import levels.Level2;
@@ -16,7 +17,7 @@ class Main extends Engine
 	override public function init() {
 		
 		super.init();
-		HXP.scene = new Level1 ();
+		HXP.scene = new Level3 ();
 		
 #if debug
 		HXP.console.enable();

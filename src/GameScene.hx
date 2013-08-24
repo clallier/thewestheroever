@@ -10,6 +10,8 @@ import defines.GV;
  */
 class GameScene extends Scene
 {	
+	
+	static var t:Float = 0;
 	// init minimal world
 	override public function begin() 
 	{
@@ -36,5 +38,11 @@ class GameScene extends Scene
 		remove(GV.camVibrator);
 		remove(GV.hud);
 		super.end();
-	}	
+	}
+	
+	override public function update() {
+		super.update();
+		
+		//HXP.log(t += HXP.elapsed);
+	}
 }

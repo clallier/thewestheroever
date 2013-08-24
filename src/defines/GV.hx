@@ -1,4 +1,5 @@
 package defines;
+import com.haxepunk.Sfx;
 import gui.HUD;
 import utils.CameraVibrator;
 import utils.Explosion;
