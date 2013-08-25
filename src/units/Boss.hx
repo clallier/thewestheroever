@@ -30,7 +30,7 @@ class Boss extends Enemy
 		// init cost
 		cost = 10000;
 		// life
-		hp = 0;//100;
+		hp = 100;
 		GV.hud.updateBossLife(hp);
 		
 		sprite = new Spritemap("gfx/DK.png", 32, 32);

@@ -4,7 +4,7 @@ import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.HXP;
 import elements.Laser;
 import com.haxepunk.Sfx;
-
+import defines.GV;
 /**
  * ...
  * @author Godjam - QilinEggs
@@ -20,10 +20,8 @@ class SpaceMonkey extends Enemy
 	{
 		super(x, y);
 		sprite = new Spritemap("gfx/SpaceMonkey.png", 12, 16);
-		/*
-		sprite.add("walk", [1, 2], 5);
-		sprite.play("walk");
-		*/
+		sprite.add(GV.flyAnim, [1, 2], 5);
+		sprite.play(GV.flyAnim);
 		setHitbox(12, 16);
 		graphic = sprite;
 		
