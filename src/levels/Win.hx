@@ -80,7 +80,7 @@ class Win extends GameScene
 			texts.push("In my view \nyou should retry");
 		}
 		
-		if (GV.hud.gotSunglasses()) {
+		if (GV.hud.gotSunglasses() || true) {
 			player.setSunglasses();
 			texts.push("Nice sunglasses!");
 		}
@@ -103,6 +103,8 @@ class Win extends GameScene
 	override public function update() 
 	{
 		timeout -= HXP.elapsed;
+		// force cam pos
+		HXP.setCamera(0, 0);
 	
 		if (timeout < 0) {
 			changeText();
@@ -135,9 +137,7 @@ class Win extends GameScene
 		var t:Text = new Text(texts[i]);
 		textEntity.graphic = t;
 		textEntity.x = 200 - t.width;
-		
-		// force cam pos
-		HXP.setCamera(0, 0);
+	
 		++i;
 	}
 	

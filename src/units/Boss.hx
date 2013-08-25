@@ -30,7 +30,7 @@ class Boss extends Enemy
 		// init cost
 		cost = 10000;
 		// life
-		hp = 100;
+		hp = 0;//100;
 		GV.hud.updateBossLife(hp);
 		
 		sprite = new Spritemap("gfx/DK.png", 32, 32);
@@ -114,7 +114,6 @@ class Boss extends Enemy
 			dX = x +10; //no shoot
 			y = HXP.camera.y + dY;
 		
-			//HXP.log((y+height < HXP.camera.y) + " y:" + (y+height) +" <cam:" +HXP.camera.y);
 			
 			if (y+height < HXP.camera.y && escaped == false ) {
 				scene.add(new InfoText("The Boss has Escaped\nYou lose"));
@@ -131,7 +130,9 @@ class Boss extends Enemy
 	}
 	
 	override function death() : Void
-	{		
+	{
+		//remove itself
+		scene.remove(this);
 		// emit particles
 		GV.explosion.explode(centerX, centerY);
 		// update score

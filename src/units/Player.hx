@@ -287,10 +287,8 @@ class Player extends Entity
 	public function setSunglasses()
 	{
 		sunglasses = new Image("gfx/sunGlasses.png", new Rectangle(9, 0, 9, 4));
-		sunglasses.relative = true;
-		sunglasses.x = 0;
-		sunglasses.y = 30;
-		sunglasses.angle = 90;
+		sunglasses.x = 5;
+		sunglasses.y = 3;
 		addGraphic(sunglasses);
 	}
 }

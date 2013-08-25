@@ -1,14 +1,14 @@
 package levels;
 import com.haxepunk.HXP;
+import com.haxepunk.Sfx;
 import defines.GV;
 import elements.Ground;
 import flash.geom.Point;
-import src.units.Player;
-import triggers.MonkeysTrigger;
-import triggers.EnterInJet;
-import utils.FollowCam;
 import gui.InfoText;
-import com.haxepunk.Sfx;
+import src.units.Player;
+import triggers.EnterInJet;
+import triggers.MonkeysTrigger;
+import utils.FollowCam;
 
 /**
  * ...
@@ -19,11 +19,10 @@ class Level1 extends GameScene
 	private var player:Player;
 	private var followCam:FollowCam;
 	private var trigger:MonkeysTrigger;
-	private var music:Sfx;
+	//private var music:Sfx;
 	
 	override public function begin() 
 	{
-		super();
 		super.begin();
 		GV.hud.resetScore();
 		
@@ -63,14 +62,16 @@ class Level1 extends GameScene
 		add(new InfoText("", 235, 0, "mutePlayer"));
 		
 		// music  
-		music = new Sfx("sfx/Beam Me Up.mp3");
-		if (music.playing)
-			music.stop();
+		if(GV.music == null) 
+			GV.music = new Sfx("sfx/Beam Me Up.mp3");
+		
+		if (GV.music != null && GV.music.playing)
+			GV.music.stop();
 	}
 	
 	function launchMusic():Void
 	{
-		music.loop();
+		GV.music.loop();
 	}
 	
 	function deactiveMonkeysTrigger():Void 

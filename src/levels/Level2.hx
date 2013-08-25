@@ -1,4 +1,6 @@
 package levels;
+import com.haxepunk.Entity;
+import com.haxepunk.graphics.Text;
 import com.haxepunk.HXP;
 import com.haxepunk.Sfx;
 import defines.GV;
@@ -10,6 +12,7 @@ import src.units.Player;
 import src.units.SpaceMonkey;
 import triggers.BossTrigger;
 import utils.FollowCam;
+import utils.Color;
 
 /**
  * ...
@@ -17,21 +20,28 @@ import utils.FollowCam;
  */
 class Level2 extends GameScene
 {
+	private var sky:DarkSky;
 	private var player:Player;
 	private var followCam:FollowCam;
 	private var timeout:Float;
 	private var destroyed:Bool;
-		
+	private var playerExploded:Bool; 
+	private var monkeysExploded:Bool;
+	private var alarm:Sfx;
+	
 	override public function begin() 
 	{
 		super.begin();
 		destroyed = false;
+		playerExploded = false; 
+		monkeysExploded = false;
 		
 		//world size (in tiles)
 		var size = new Point(12.5, 300);
 		
 		// add background + world size
-		add(new DarkSky(0, 20, size.x, size.y));
+		sky = new DarkSky(0, 20, size.x, size.y);
+		add(sky);
 		
 		// add player + passing walkable limits (in px)
 		player = new Player(6 * GV.k, size.y * GV.k,		// origin pos
@@ -52,52 +62,83 @@ class Level2 extends GameScene
 		add(new BossTrigger(6 * GV.k, 110 * GV.k));
 		
 		//texts
-		add(new InfoText("Level 2\n Fight the Boss\n and deliver the\n princess", 0, 265));
+		add(new InfoText("Level 2\n Fight the Boss\n and deliver the\n princess", 0, 270));
 		add(new InfoText("HURRY UP!", 0, 90));
 		add(new InfoText("FASTER!", 0, 65, "playAlarm"));
+		
+		//alarm sound
+		alarm = new Sfx("sfx/alarm.mp3");
+		
+		//timeout before the end
+		timeout = 4;
 	}
 	
 	function playAlarm()
 	{
-		new Sfx("sfx/alarm.mp3").play();
+		alarm.play();
 	}
 	
-	public function gotoLevel3() 
+	function explodePlayer():Void 
 	{
-		destroyed = true;
-		
-		//Text
-		add(new InfoText("Woops"));
-		
-		// destroy camera
-		GV.camVibrator.vibrate(2);
-		
+		GV.explosion.explode(player.x, player.y);
+		player.visible = false;
+		new Sfx("sfx/big_explosion.mp3").play();
+		playerExploded = true;	
+	}
+	
+	function explodeMonkeys() 
+	{
 		// destroy all enemies
 		var monkeys: Array<Enemy> = new Array<Enemy>();
 		getClass(SpaceMonkey, monkeys);
 			
 		for (m in monkeys)
 			m.hit();
+
+		sky.setColor(true, 0xffffffff);
 		
-		//end of level
-		timeout = 2;
 		
-		// explode player
+		//woops
+		var text:Text = new Text("Wooooops", 0, 0, 32, 12, { size:14, color:0x0 } );
+		text.scrollX = text.scrollY = 0;
+		var tx = (HXP.halfWidth)-(text.width/2);
+		var ty = (HXP.halfHeight)-(text.height/2);
+		var textEntity = new Entity(tx, ty, text);
+		textEntity.layer = GV.layerGui;
+		add(textEntity);
+		
+		monkeysExploded = true;
+	}
+	
+	public function gotoLevel3() 
+	{
+		destroyed = true;		
+		alarm.stop();
+		
+		// destroy camera
+		GV.camVibrator.vibrate(4);
+		
+		// mute player
 		player.muteLaser(true);
-		GV.explosion.explode(player.x, player.y);
 	}
 	
 	override public function update() 
 	{
 		super.update();
 		
-		if (destroyed) {
+		if (destroyed)
 			timeout -= HXP.elapsed;
-			GV.explosion.explode(player.x, player.y);
-			
-			if (timeout < 0)
-				HXP.scene = new Level3();
-		}
+		
+		if(timeout < 3.5 && monkeysExploded == false)
+			explodeMonkeys();
+		
+		if(timeout < 3 && playerExploded == false)
+			explodePlayer();
+
+		if (timeout < 0)
+			HXP.scene = new Level3();
 		
 	}
+	
+
 }

@@ -65,9 +65,6 @@ class BossTrigger extends Entity
             spawnBoss();
 		else if(bossTimer > 0)
 			bossTimer -= HXP.elapsed;
-			
-		if (boss != null && boss.isDead())
-			HXP.scene = new Level3();
 	}
 	
 	private function spawn()

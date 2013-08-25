@@ -72,10 +72,6 @@ class SunGlasses extends Entity
 			// save it 
 			GV.hud.setGlasses(true);
 			
-			// set sunglasses to the hero
-			if (Std.is(e, Player))
-				Reflect.callMethod(e, Reflect.field(e,"setSunglasses"), []);
-			
 			return true;
 		}
 		return false;

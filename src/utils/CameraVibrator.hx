@@ -21,8 +21,8 @@ class CameraVibrator extends Entity
 	
 	override public function update() {
 		if (time > 0) {
-			HXP.camera.y += Math.random()*8 -4;
-			HXP.camera.x += Math.random()*8 -4;
+			HXP.camera.y += Math.random()*4 -2;
+			HXP.camera.x += Math.random()*4 -2;
 			time -= HXP.elapsed;
 		} 
 	}

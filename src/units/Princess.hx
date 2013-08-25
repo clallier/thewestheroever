@@ -89,7 +89,7 @@ class Princess extends Entity
 			hero = e;
 			
 			// save it
-			GV.hud.setGlasses(true);
+			GV.hud.setPrincess(true);
 			
 			return true;
 		}

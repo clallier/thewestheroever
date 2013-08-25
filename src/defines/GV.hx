@@ -19,6 +19,7 @@ class GV
 	
 	// tile size
 	public inline static var k:Int = 16;
+	public static var music:Sfx;
 	
 	// layers
 	public inline static var layerBackground:Int = 5;
