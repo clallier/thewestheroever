@@ -81,8 +81,8 @@ class Color
 	 * Use HXP.colorLerp() so use 0xaarrggbb colors
 	 * @param	color
 	 */
-	public static function fadeSkyColor(color:Int) 
+	public static function fadeSkyColor(color:Int, t:Float = 0.5) 
 	{
-		HXP.screen.color = HXP.colorLerp(HXP.screen.color, color, 0.5);
+		HXP.screen.color = HXP.colorLerp(HXP.screen.color, color, t);
 	}
 }

@@ -65,7 +65,7 @@ class Princess extends Entity
 		if (y <= HXP.camera.y - 10) {
 			scene.remove(this);
 			GV.explosion.explode(x, y); 
-			scene.add(new InfoText(0, y / GV.k, "You fail to save the princess!"));
+			scene.add(new InfoText("You fail to save\nthe princess!", 0,  y / GV.k));
 		}
 	}
 	
@@ -77,10 +77,10 @@ class Princess extends Entity
 			Color.randomSkyColor();
 			
 			// up score
-			GV.hud.incrementScore(1000); // you got the princess !
+			GV.hud.incrementScore(3500); // you got the princess !
 			
 			// add text 
-			scene.add(new InfoText(0, y / GV.k, "Awesome!"));
+			scene.add(new InfoText("Awesome!", 0, y / GV.k));
 			
 			// sfx
 			new Sfx("sfx/awesome.mp3").play();
@@ -88,8 +88,16 @@ class Princess extends Entity
 			// follow the hero
 			hero = e;
 			
+			// save it
+			GV.hud.setGlasses(true);
+			
 			return true;
 		}
 		return false;
+	}
+	
+	public function setAnim(anim:String) 
+	{
+		sprite.play(anim);
 	}
 }

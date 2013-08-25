@@ -45,7 +45,7 @@ class SunGlasses extends Entity
 		if (y <= HXP.camera.y - 10) {
 			scene.remove(this);
 			GV.explosion.explode(x, y); 
-			scene.add(new InfoText(0, y / GV.k, "Bad! \n-5 in charisma!"));
+			scene.add(new InfoText("Bad! \n-5 in charisma!", 0, y / GV.k));
 		}
 		
 	}
@@ -61,13 +61,16 @@ class SunGlasses extends Entity
 			GV.hud.incrementScore(3000); // you got the sunglasses !
 
 			// text 
-			scene.add(new InfoText(0, y / GV.k, "AWESOME!"));
+			scene.add(new InfoText("AWESOME!", 0, y / GV.k));
 
 			// sfx 
 			new Sfx("sfx/awesome.mp3").play();
 			
 			// release the graphic
 			scene.remove(this);
+			
+			// save it 
+			GV.hud.setGlasses(true);
 			
 			// set sunglasses to the hero
 			if (Std.is(e, Player))

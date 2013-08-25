@@ -22,17 +22,19 @@ class InfoText extends Entity
 	/**
 	 *  
 	 * A centered text, trigered by collision with a time to be displayed
+	 * @param	t : the text to display
 	 * @param	x : the hitbox x-origin in tiles (automaticaly scaled by GV.k) 
 	 * @param	y : the hitbox y-origin in tiles (automaticaly scaled by GV.k)
 	 * @param	func : a callback to call on the trigger, have to be a scene method name
 	 * @param	param : a list of dynamics to pass to the function to call
-	 * @param	t : the text to display
 	 * @param	time : the time to live in s. Default : 3s
 	 * @param	w : the hitbox width in px. Default : scene width
 	 * @param	h : the hitbox height in px. Default : scene height
 	 */
-	public function new(x:Float, y:Float, t:String, func:String=null, params:Array<Dynamic>=null, time:Float=3, w:Int=-1, h:Int=-1) 
+	public function new(t:String, x:Float=-1, y:Float=-1, func:String=null, params:Array<Dynamic>=null, time:Float=3, w:Int=-1, h:Int=-1) 
 	{
+		if (x == -1) x = HXP.camera.x;
+		if (y == -1) y = HXP.camera.y;
 		super(x* GV.k, y *GV.k);
 		if (w == -1) w = HXP.width;
 		if (h == -1) h = HXP.height;

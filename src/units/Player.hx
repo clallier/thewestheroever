@@ -237,20 +237,18 @@ class Player extends Entity
 		GV.hud.updateLife(Std.int(hp));
 	}
 	
-	public function hit() 
+	public function hit(dammage:Int= 1) 
 	{
-		--hp;
+		hp -= dammage;
 		// sfx
 		new Sfx("sfx/player_hit.mp3").play();
 		
 		//update hud
 		GV.hud.updateLife(Std.int(hp));
-
-		HXP.log(hp);
 		
 		if (hp <= 0) {
 			GV.explosion.explode(centerX, centerY);
-			scene.add(new InfoText(x/ GV.k -1, y / GV.k-1 , "You fail!"));
+			scene.add(new InfoText("You fail!"));
 			new Sfx("sfx/big_explosion.mp3");
 			graphic = null;
 			coolDown = 3; //3 sec before quit the scene and go to the lose scene

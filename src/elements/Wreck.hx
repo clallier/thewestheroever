@@ -44,6 +44,7 @@ class Wreck extends Entity
 		if (ttl <= 0) {
 			scene.remove(this);
 			GV.explosion.explode(x, y);
+			GV.hud.incrementScore(50);
 			new Sfx("sfx/wreck_explosion.mp3").play(0.5);
 		}
 		
@@ -52,7 +53,7 @@ class Wreck extends Entity
 	override public function moveCollideY(e:Entity):Bool {
 		// if e is an player, hurt it
 		if (e != null && Std.is(e, Player)) {
-			Reflect.callMethod(e, Reflect.field(e, "hit"), []);
+			Reflect.callMethod(e, Reflect.field(e, "hit"), [2]);
 			ttl = 0;
 			return true;
 		}

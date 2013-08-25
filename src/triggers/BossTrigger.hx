@@ -28,8 +28,8 @@ class BossTrigger extends Entity
 		setHitbox(10, 30);
 		layer = GV.layerPlayer;
 
-		// 20 sec before the begin of spawning boss
-		bossTimer = 20;
+		// 30 sec before the begin of spawning boss
+		bossTimer = 30;
 		
 		//spawn cooldow
 		spawnTimer = 5;

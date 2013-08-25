@@ -23,7 +23,9 @@ class Level1 extends GameScene
 	
 	override public function begin() 
 	{
+		super();
 		super.begin();
+		GV.hud.resetScore();
 		
 		//world size (in tiles)
 		var size = new Point(250, 3);
@@ -53,11 +55,12 @@ class Level1 extends GameScene
 		HXP.screen.color = 0x38e1e9; // sky color
 		
 		//texts
-		add(new InfoText(10, 0, "Arrow to move"));
-		add(new InfoText(40, 0, "Spacebar to shoot"));
-		add(new InfoText(70, 0, "Level 1\n GO EAST!", "launchMusic"));
-		add(new InfoText(130, 0, "Grab the burger"));
-		add(new InfoText(220, 0, "Enter the jet", "deactiveMonkeysTrigger"));
+		add(new InfoText("Arrow to move", 10, 0));
+		add(new InfoText("Spacebar to shoot", 40, 0));
+		add(new InfoText("Level 1\n GO EAST!", 70, 0, "launchMusic"));
+		add(new InfoText("Grab the burger", 130, 0));
+		add(new InfoText("Enter the jet", 220, 0, "deactiveMonkeysTrigger"));
+		add(new InfoText("", 235, 0, "mutePlayer"));
 		
 		// music  
 		music = new Sfx("sfx/Beam Me Up.mp3");
@@ -67,14 +70,17 @@ class Level1 extends GameScene
 	
 	function launchMusic():Void
 	{
-		music.play();
+		music.loop();
 	}
 	
 	function deactiveMonkeysTrigger():Void 
 	{
 		trigger.active = false;
-		player.muteLaser(true);
 	}
 	
+	function mutePlayer():Void 
+	{
+		player.muteLaser(true);
+	}
 	
 }

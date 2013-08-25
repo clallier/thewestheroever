@@ -18,7 +18,8 @@ class HUD extends Entity
 	private static var hpCurHero:Int = 10;
 	private static var score:Int = 0;
 	private var hpCurBoss:Int;
-	
+	private var sunglasses:Bool;
+	private var princess:Bool;
 	
 	override public function added () 
 	{
@@ -26,6 +27,9 @@ class HUD extends Entity
 		this.hpCurBoss = -1;
 		updateGraphic(hpCurHero, score, hpCurBoss);
 		layer = GV.layerGui;
+		
+		sunglasses = false;
+		princess = false;
 	}
 	
 	public function incrementScore(incr:Int)
@@ -62,6 +66,38 @@ class HUD extends Entity
 		this.hpCurBoss = hpCur;
 	}
 	
+	public function resetScore() 
+	{
+		score = 0;
+		princess = false;
+		sunglasses = false;
+	}
+	
+	public function setGlasses(bool:Bool) 
+	{
+		sunglasses = bool;
+	}
+	
+	public function setPrincess(bool:Bool) 
+	{
+		princess = bool;
+	}
+	
+	public function getScore() 
+	{
+		return score;
+	}
+	
+	public function gotPrincess() 
+	{
+		return princess;
+	}
+	
+	public function gotSunglasses() 
+	{
+		return sunglasses;
+	}
+	
 	private function updateGraphic(hpCur1:Int, score:Int, hpCur2:Int) {
 		
 		var w = 50, h = 5, x = 14, y=3;
@@ -94,18 +130,24 @@ class HUD extends Entity
 		if (lifeCur > lifeMax)
 			lifeCur = lifeMax;
 		
+		// shadow rect
+		//down
+		Draw.line(x+1, 	y+h+1, x+w-2, y+h+1, 0xb3b2b2);
+		//left
+		Draw.line(x, 	y+2, x,   y+h, 0xb3b2b2);
+		//right
+		Draw.line(x+w-1,y+2, x+w-1,y+h, 0xb3b2b2);
+		
+		
 		// outline rect
 		//top
-		Draw.line(x+1, 	y, 	 x+w-2, y, 0xb3b2b2);
+		Draw.line(x+1, 	y, 	 	x+w-2, 	y, 0xd5d5d5);
 		//down
-		Draw.line(x+1, 	y+h, x+w-2, y+h, 0xb3b2b2);
+		Draw.line(x+1, y+h, 	x+w-2, 	y+h, 0xd5d5d5);
 		//left
-		Draw.line(x, 	y+1, x,   y+h-1, 0xb3b2b2);
+		Draw.line(x, 	y+1, 	x,   	y+h-1, 0xd5d5d5);
 		//right
-		Draw.line(x+w-1,y+1, x+w-1,y+h-1, 0xb3b2b2);
-		
-		// shadow bar
-		Draw.line(x+1, y+h+1, x+w-2, y+h+1, 0xd5d5d5);
+		Draw.line(x+w-1, y+1, 	x+w-1, 	y+h-1, 0xd5d5d5);
 		
 		// life bar
 		if(lifeMax != 0) {

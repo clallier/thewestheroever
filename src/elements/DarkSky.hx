@@ -13,6 +13,8 @@ import utils.Color;
 class DarkSky extends Entity
 {
 	var cd:Float;
+	var forced:Bool;
+	var color:Int;
 	
 	public function new(x:Float, y:Float, w:Float, h:Float) 
 	{
@@ -30,24 +32,28 @@ class DarkSky extends Entity
 		addGraphic(bg);
 		
 		cd = 3;
+		forced = true;
+		color = 0xff000000;
 	}
 	
 	
 	override public function update()
 	{
 		if (cd < 0) {
-			Color.fadeSkyColor(0xff000000);
-			cd = 0;
+			Color.fadeSkyColor(color);
+			cd = 1;
 		}
 		
-		if (HXP.screen.color == 0xff000000)
+		if (HXP.screen.color == color)
 			return;
-		
-		if (cd == 0)
-			cd = 1;
 			
 		cd -= HXP.elapsed;
 	}
 
+	public function setColor(forceColor:Bool, color:Int = 0xff000000) 
+	{
+		this.forced = forceColor;
+		this.color = color;
+	}
 	
 }

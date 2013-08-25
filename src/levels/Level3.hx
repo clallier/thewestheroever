@@ -1,5 +1,6 @@
 package levels;
 import com.haxepunk.HXP;
+import com.haxepunk.Sfx;
 import defines.GV;
 import elements.DarkSky;
 import elements.SunGlasses;
@@ -9,6 +10,8 @@ import src.units.Player;
 import triggers.WreckTrigger;
 import units.Princess;
 import utils.FollowCam;
+import elements.Arrow;
+import levels.Win;
 
 /**
  * ...
@@ -17,18 +20,20 @@ import utils.FollowCam;
 class Level3 extends GameScene
 {
 	var player:Player;
+	var sky:DarkSky;
+	var wreckTrigger:WreckTrigger;
 	
 	public function new() 
 	{
 		super();
-		
 		super.begin();
 		
 		//world size (in tiles)
 		var size = new Point(12.5, 500);
 		
 		// add background + world size
-		add(new DarkSky(0, 20, size.x, size.y));
+		sky = new DarkSky(0, 20, size.x, size.y); 
+		add(sky);
 		
 		// add player + passing walkable limits (in px)
 		player= new Player(6 * GV.k, 0,		// origin pos
@@ -48,13 +53,16 @@ class Level3 extends GameScene
 		add(followCam);
 		
 		// add wreck trigger
-		add(new WreckTrigger(0, 0));
+		wreckTrigger = new WreckTrigger(0, 0);
+		add(wreckTrigger);
 		
 		//texts 
-		add(new InfoText(0, 20, "Level 3\n Beware to the wrecks"));
-		add(new InfoText(0, 100, "Catch the princess !", "spawnPrincess"));
-		add(new InfoText(0, 200, "Catch the sunglasses !", "spawnSunGlasses"));
-		
+		add(new InfoText("Level 3\n Beware to the ship\n wrecks", 0, 20));
+		add(new InfoText("Catch the princess !", 0, 100, "spawnPrincess"));
+		add(new InfoText("Catch the sunglasses !", 0, 200, "spawnSunGlasses"));
+		add(new InfoText("Prepare for landing !", 0, 370, "transition"));
+		add(new InfoText("", 0, 420, "shake"));
+		add(new InfoText("", 0, 499, "gotoEnding"));
 		
 		HXP.screen.color = 0xffffff;
 	}
@@ -70,4 +78,24 @@ class Level3 extends GameScene
 		add(new SunGlasses(Math.random() * 12.5 * GV.k, HXP.camera.y+ HXP.height *2));
 	}
 	
+	function transition():Void 
+	{
+		new Sfx("sfx/alarm.mp3").play();
+		sky.setColor(true, 0xff38e1e9);
+		wreckTrigger.active = false;
+		add(new Arrow(0, 0));
+	}
+
+	function shake():Void 
+	{
+		GV.camVibrator.vibrate(5);
+	}
+	
+	function gotoEnding():Void 
+	{
+		var score:Int = Math.floor((100 - Math.abs(HXP.halfWidth - player.x)) * 50);
+		GV.hud.incrementScore(score);
+		new Sfx("sfx/big_explosion.mp3").play();
+		HXP.scene = new Win();
+	}	
 }

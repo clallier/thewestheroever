@@ -2,11 +2,12 @@ package units;
 
 import com.haxepunk.graphics.Spritemap;
 import com.haxepunk.HXP;
-import src.units.Enemy;
-import defines.GV;
-import src.units.SpaceMonkey;
-import utils.Color;
 import com.haxepunk.Sfx;
+import defines.GV;
+import gui.InfoText;
+import levels.Fail;
+import src.units.Enemy;
+import src.units.SpaceMonkey;
 
 /**
  * ...
@@ -20,6 +21,7 @@ class Boss extends Enemy
 	private var invincible:Bool;
 	private var xSpeed:Float;
 	private var baseTimeout:Float; 
+	private var escaped:Bool;
 	
 	public function new(x:Float, y:Float) 
 	{
@@ -32,11 +34,6 @@ class Boss extends Enemy
 		GV.hud.updateBossLife(hp);
 		
 		sprite = new Spritemap("gfx/DK.png", 32, 32);
-		/*
-		sprite.add("walk", [1, 2], 5);
-		sprite.play("walk");
-		*/
-		
 		// graphic setup
 		setHitbox(32, 24, 4);
 		graphic = sprite;
@@ -50,6 +47,7 @@ class Boss extends Enemy
 		timeout = 5;
 		invincible = true;
 		baseTimeout = 1;
+		escaped = false;
 		
 		//x pos lerp speed
 		xSpeed = 0.05;
@@ -65,22 +63,10 @@ class Boss extends Enemy
 	
 	override private function move() 
 	{
-		// take new target position 
-		if (Math.abs(dX-x) < 2) {
-			dX = Math.random() * (10.5 * GV.k);
-			if (dX > x)
-				sprite.flipped = true;
-			else
-				sprite.flipped = false;
-		}
-		
-		if (dY != 5)
-			dY = HXP.lerp(dY, 5, 0.01);
-			
-		
-		x = HXP.lerp(x, dX, xSpeed);
-		y = HXP.camera.y + dY;
-		//HXP.log(dX + " " + x);
+		// if enter in escape zone 
+		if (y < 50 * GV.k) escape();
+		// normal move
+		else changePosition();
 	}	
 	
 	override private function shoot() 
@@ -101,39 +87,79 @@ class Boss extends Enemy
 		timeout -= HXP.elapsed;
 	}
 	
+	function changePosition():Void 
+	{
+		// take new target position 
+		if (Math.abs(dX-x) < 2) {
+			dX = Math.random() * (10.5 * GV.k);
+			if (dX > x)
+				sprite.flipped = true;
+			else
+				sprite.flipped = false;
+		}
+		
+		if (dY != 5)
+			dY = HXP.lerp(dY, 5, 0.03);
+			
+		
+		x = HXP.lerp(x, dX, xSpeed);
+		y = HXP.camera.y + dY;
+	}
+	
+	function escape():Void 
+	{	
+		// try to escape
+		if(escaped == false) {
+			dY = HXP.lerp(dY, -(height+8), 0.05);
+			dX = x +10; //no shoot
+			y = HXP.camera.y + dY;
+		
+			//HXP.log((y+height < HXP.camera.y) + " y:" + (y+height) +" <cam:" +HXP.camera.y);
+			
+			if (y+height < HXP.camera.y && escaped == false ) {
+				scene.add(new InfoText("The Boss has Escaped\nYou lose"));
+				invincible = true;	
+				escaped = true;
+				timeout = 3;
+			}
+		}
+	}
+	
 	public function boost() {
 		xSpeed = 0.1; // X2 !
 		baseTimeout = 0.5;
 	}
 	
-	override public function isDead() : Bool
+	override function death() : Void
+	{		
+		// emit particles
+		GV.explosion.explode(centerX, centerY);
+		// update score
+		GV.hud.incrementScore(Std.int(cost));
+		// sfx
+		new Sfx("sfx/big_explosion.mp3").play();
+		
+		// launch next level
+		Reflect.callMethod(scene, Reflect.field(scene, "gotoLevel3"), []);
+	}	
+	
+	override public function checkForVisibility() 
 	{
-		if (hp <= 0) {
-			scene.remove(this);
-			
-			// emit particles
-			GV.explosion.explode(centerX, centerY);
-			// update score
-			GV.hud.incrementScore(Std.int(cost));
-			// destroy camera
-			GV.camVibrator.vibrate(0.2);
-			// destroy sky
-			Color.fadeSkyColor(0xffffffff);
-			// sfx
-			new Sfx("sfx/big_explosion.mp3").play();
-		
-			// destroy all enemies
-			var monkeys: Array<Enemy> = new Array<Enemy>();
-			scene.getClass(SpaceMonkey, monkeys);
-			
-			for (m in monkeys)
-				m.hit();
-		
-			//end of level
-		
-			return true;
+		// do nothing
+	}
+	
+	override public function update() 
+	{
+		super.update();
+		// lose
+		if (escaped == true) {
+			graphic = null;
+			if (timeout < 0) HXP.scene = new Fail();
 		}
 		
-		return false;
-	}	
+		// death 
+		if(hp <= 0){
+			GV.explosion.explode(centerX, centerY);
+		}
+	}
 }
