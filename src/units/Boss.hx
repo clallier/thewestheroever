@@ -116,7 +116,7 @@ class Boss extends Enemy
 		
 			
 			if (y+height < HXP.camera.y && escaped == false ) {
-				scene.add(new InfoText("The Boss has Escaped\nYou lose"));
+				scene.add(new InfoText("The Boss has Escaped\nYou lose", 0, y/ GV.k));
 				invincible = true;	
 				escaped = true;
 				timeout = 3;

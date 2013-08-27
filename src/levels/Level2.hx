@@ -62,7 +62,7 @@ class Level2 extends GameScene
 		add(new BossTrigger(6 * GV.k, 110 * GV.k));
 		
 		//texts
-		add(new InfoText("Level 2\n Fight the Boss\n and deliver the\n princess", 0, 270));
+		add(new InfoText("Level 2\n Fight the Boss\n and rescue the\n princess", 0, 270));
 		add(new InfoText("HURRY UP!", 0, 90));
 		add(new InfoText("FASTER!", 0, 65, "playAlarm"));
 		
