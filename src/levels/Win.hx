@@ -66,6 +66,7 @@ class Win extends GameScene
 		
 		var player:Player = new Player(100, 55, 100, 30, 100, 30);
 		player.setVelocityStep(0, 0);
+		player.muteLaser(true);
 		add(player);
 		
 		if (GV.hud.gotPrincess()) {
@@ -80,7 +81,7 @@ class Win extends GameScene
 			texts.push("In my view \nyou should retry");
 		}
 		
-		if (GV.hud.gotSunglasses() || true) {
+		if (GV.hud.gotSunglasses()) {
 			player.setSunglasses();
 			texts.push("Nice sunglasses!");
 		}
