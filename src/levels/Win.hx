@@ -39,6 +39,7 @@ class Win extends GameScene
 		texts = new Array<String>();
 		texts.push("You got the win");
 		texts.push("Awesome!");
+		texts.push("A tribute to Trosh\n (Stabyourself.net)");
 		texts.push("A game by Godjam");
 		texts.push("Music by Yacht\n \"Beam Me Up\"");
 		texts.push("www.qilineggs.com");
@@ -61,7 +62,7 @@ class Win extends GameScene
 		add(birdEntity);
 		
 		// text 
-		textEntity = new Entity(0, 16);
+		textEntity = new Entity(0, 6);
 		add(textEntity);
 		
 		var player:Player = new Player(100, 55, 100, 30, 100, 30);
